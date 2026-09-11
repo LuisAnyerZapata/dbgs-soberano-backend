@@ -115,7 +115,7 @@ func (s *stubSeguridadPermisos) ObtenerRolPorID(ctx context.Context, rolID strin
 	return &entity.Rol{ID: rolID}, nil
 }
 func (s *stubSeguridadPermisos) ContarSuperAdmins(ctx context.Context) (int64, error) { return 1, nil }
-func (s *stubSeguridadPermisos) CrearUsuarioAdmin(ctx context.Context, username, email, passwordHash, rolID string) (*entity.Usuario, error) {
+func (s *stubSeguridadPermisos) CrearUsuarioAdmin(ctx context.Context, username, email, passwordHash, rolID, nombre, apellido string) (*entity.Usuario, error) {
 	return &entity.Usuario{Username: username}, nil
 }
 func (s *stubSeguridadPermisos) AsegurarRolSuperAdmin(ctx context.Context) (string, error) {

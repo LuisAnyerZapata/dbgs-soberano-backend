@@ -149,6 +149,8 @@ message CreateSetupRequest {
   string username = 1;
   string password = 2;
   string email = 3;
+  string nombre = 4;
+  string apellido = 5;
 }
 
 message LoginRequest {

@@ -18,6 +18,8 @@ type Usuario struct {
 	ID        string    `json:"id"`
 	Username  string    `json:"username"`
 	Email     string    `json:"email"`
+	Nombre    string    `json:"nombre"`
+	Apellido  string    `json:"apellido"`
 	RolID     string    `json:"rol_id"`
 	Rol       Rol       `json:"rol,omitempty"`
 	EsTecnico bool      `json:"es_tecnico"` // Separación entre cuentas humanas y de servicio

@@ -18,7 +18,7 @@ type SeguridadRepository interface {
 
     // CrearUsuarioAdmin inserta el primer usuario del sistema durante el setup.
     // Retorna el usuario creado (sin el hash en la respuesta) o un error.
-    CrearUsuarioAdmin(ctx context.Context, username, email, passwordHash, rolID string) (*entity.Usuario, error)
+    CrearUsuarioAdmin(ctx context.Context, username, email, passwordHash, rolID, nombre, apellido string) (*entity.Usuario, error)
 
     // AsegurarRolSuperAdmin garantiza que el rol de máximo privilegio exista en la base de datos.
     // Si no existe, lo crea. Si existe, devuelve su ID. Vital para el Bootstrapping sin dependencia de Seeds.

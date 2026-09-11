@@ -77,7 +77,7 @@ func (uc *seguridadUseCase) EjecutarSetup(ctx context.Context, input port.Ejecut
     }
 
     // 5. Persistencia del nuevo usuario asignándole el rol soberano principal
-    nuevoUsuario, err := uc.repo.CrearUsuarioAdmin(ctx, input.Username, input.Email, string(hashedPassword), rolID)
+    nuevoUsuario, err := uc.repo.CrearUsuarioAdmin(ctx, input.Username, input.Email, string(hashedPassword), rolID, input.Nombre, input.Apellido)
     if err != nil {
         return nil, err
     }

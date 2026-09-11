@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- `seguridad`: el setup (`CreateSetupRequest`) ahora captura `nombre` y `apellido` del superadministrador. Se agregan las columnas `nombre` y `apellido` a `dbgs_schema.usuarios` (migración `000012`) y se persisten durante `POST /v1/auth/setup`. `username` se mantiene derivado del correo en el frontend.
 - `seguridad`: CRUD completo de usuarios vía API REST/gRPC: `CrearUsuario`, `ListarUsuarios`, `ObtenerUsuario`, `ActualizarUsuario`, `EliminarUsuario`. Los usuarios se asocian a roles existentes.
 - `seguridad`: CRUD completo de roles vía API REST/gRPC: `CrearRol`, `ListarRoles`, `ObtenerRol`, `ActualizarRol`, `EliminarRol`, `VincularPermisoRol`, `DesvincularPermisoRol`, `ListarPermisosRol`.
 - `seguridad`: los roles operativos (DBA, DEVELOPER, AUDITOR, ANALYST, SERVICE_ACCOUNT) ya no se definen en el repositorio; el Administrador de Plataforma los crea a través de la API (`POST /v1/seguridad/roles` + `POST /v1/seguridad/roles/{id}/permisos`).

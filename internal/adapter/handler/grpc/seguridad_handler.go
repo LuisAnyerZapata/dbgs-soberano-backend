@@ -45,6 +45,8 @@ func (h *SeguridadHandler) CreateSetup(ctx context.Context, req *pb.CreateSetupR
 		Username: req.GetUsername(),
 		Password: req.GetPassword(),
 		Email:    req.GetEmail(),
+		Nombre:   req.GetNombre(),
+		Apellido: req.GetApellido(),
 	}
 
 	result, err := h.seguridadUseCase.EjecutarSetup(ctx, input)

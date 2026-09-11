@@ -108,6 +108,8 @@ type CreateSetupRequest struct {
 	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
 	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
 	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	Nombre        string                 `protobuf:"bytes,4,opt,name=nombre,proto3" json:"nombre,omitempty"`
+	Apellido      string                 `protobuf:"bytes,5,opt,name=apellido,proto3" json:"apellido,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -159,6 +161,20 @@ func (x *CreateSetupRequest) GetPassword() string {
 func (x *CreateSetupRequest) GetEmail() string {
 	if x != nil {
 		return x.Email
+	}
+	return ""
+}
+
+func (x *CreateSetupRequest) GetNombre() string {
+	if x != nil {
+		return x.Nombre
+	}
+	return ""
+}
+
+func (x *CreateSetupRequest) GetApellido() string {
+	if x != nil {
+		return x.Apellido
 	}
 	return ""
 }
@@ -2114,11 +2130,13 @@ const file_seguridad_servicio_proto_rawDesc = "" +
 	"\x18seguridad_servicio.proto\x12\adbgs.v1\x1a\x1cgoogle/api/annotations.proto\"\x17\n" +
 	"\x15GetSetupStatusRequest\":\n" +
 	"\x16GetSetupStatusResponse\x12 \n" +
-	"\vinitialized\x18\x01 \x01(\bR\vinitialized\"b\n" +
+	"\vinitialized\x18\x01 \x01(\bR\vinitialized\"\x96\x01\n" +
 	"\x12CreateSetupRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x14\n" +
-	"\x05email\x18\x03 \x01(\tR\x05email\"@\n" +
+	"\x05email\x18\x03 \x01(\tR\x05email\x12\x16\n" +
+	"\x06nombre\x18\x04 \x01(\tR\x06nombre\x12\x1a\n" +
+	"\bapellido\x18\x05 \x01(\tR\bapellido\"@\n" +
 	"\fLoginRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\"\x95\x01\n" +

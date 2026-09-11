@@ -52,8 +52,8 @@ func (s *stubSeguridadRepository) ContarSuperAdmins(ctx context.Context) (int64,
 	return 1, nil
 }
 
-func (s *stubSeguridadRepository) CrearUsuarioAdmin(ctx context.Context, username, email, passwordHash, rolID string) (*entity.Usuario, error) {
-	s.usuario = &entity.Usuario{ID: "u-nuevo", Username: username, Email: email, RolID: rolID, Estado: true}
+func (s *stubSeguridadRepository) CrearUsuarioAdmin(ctx context.Context, username, email, passwordHash, rolID, nombre, apellido string) (*entity.Usuario, error) {
+	s.usuario = &entity.Usuario{ID: "u-nuevo", Username: username, Email: email, Nombre: nombre, Apellido: apellido, RolID: rolID, Estado: true}
 	return s.usuario, nil
 }
 
@@ -152,5 +152,31 @@ func TestLoginRechazaCredencialesInvalidas(t *testing.T) {
 	}
 	if err != domain.ErrAccesoNoAutorizado {
 		t.Fatalf("Login() error = %v, want %v", err, domain.ErrAccesoNoAutorizado)
+	}
+}
+
+func TestEjecutarSetupPersisteNombreYApellido(t *testing.T) {
+	repo := &stubSeguridadRepository{}
+	uc := NewSeguridadUseCase(repo, "secreto-de-prueba", 60)
+
+	result, err := uc.EjecutarSetup(context.Background(), port.EjecutarSetupInput{
+		Username: "carlos.mendoza",
+		Password: "SuperSecret123",
+		Email:    "carlos.mendoza@gmail.com",
+		Nombre:   "Carlos",
+		Apellido: "Mendoza",
+	})
+	if err != nil {
+		t.Fatalf("EjecutarSetup() error = %v", err)
+	}
+	if result == nil || result.AccessToken == "" {
+		t.Fatal("EjecutarSetup() debe devolver un token de sesión")
+	}
+	if repo.usuario == nil {
+		t.Fatal("EjecutarSetup() debe crear el usuario")
+	}
+	if repo.usuario.Nombre != "Carlos" || repo.usuario.Apellido != "Mendoza" {
+		t.Fatalf("EjecutarSetup() nombre/apellido = %q/%q, want Carlos/Mendoza",
+			repo.usuario.Nombre, repo.usuario.Apellido)
 	}
 }

@@ -34,6 +34,8 @@ type EjecutarSetupInput struct {
     Username string
     Password string
     Email    string
+    Nombre   string
+    Apellido string
 }
 
 

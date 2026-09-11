@@ -21,14 +21,14 @@ func NewSeguridadPostgresRepository(db *sql.DB) repository.SeguridadRepository {
 
 func (r *seguridadPostgresRepository) ObtenerUsuarioPorUsername(ctx context.Context, username string) (*entity.Usuario, error) {
 	query := `
-		SELECT id, username, email, rol_id, es_tecnico, estado, created_at, updated_at
+		SELECT id, username, email, nombre, apellido, rol_id, es_tecnico, estado, created_at, updated_at
 		FROM dbgs_schema.usuarios
 		WHERE username = $1
 	`
 	row := r.db.QueryRowContext(ctx, query, username)
 
 	var u entity.Usuario
-	err := row.Scan(&u.ID, &u.Username, &u.Email, &u.RolID, &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt)
+	err := row.Scan(&u.ID, &u.Username, &u.Email, &u.Nombre, &u.Apellido, &u.RolID, &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, entity.ErrEntidadNoEncontrada
@@ -52,7 +52,7 @@ func (r *seguridadPostgresRepository) AutenticarUsuario(ctx context.Context, use
 
 	// El login se realiza únicamente por correo electrónico (insensible a mayúsculas).
 	query := `
-		SELECT id, username, email, password_hash, rol_id, es_tecnico, estado, created_at, updated_at
+		SELECT id, username, email, password_hash, nombre, apellido, rol_id, es_tecnico, estado, created_at, updated_at
 		FROM dbgs_schema.usuarios
 		WHERE LOWER(email) = LOWER($1)
 	`
@@ -60,7 +60,7 @@ func (r *seguridadPostgresRepository) AutenticarUsuario(ctx context.Context, use
 
 	var u entity.Usuario
 	var passwordHash string
-	err := row.Scan(&u.ID, &u.Username, &u.Email, &passwordHash, &u.RolID, &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt)
+	err := row.Scan(&u.ID, &u.Username, &u.Email, &passwordHash, &u.Nombre, &u.Apellido, &u.RolID, &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, entity.ErrEntidadNoEncontrada
@@ -124,16 +124,16 @@ func (r *seguridadPostgresRepository) ContarSuperAdmins(ctx context.Context) (in
 
 // CrearUsuarioAdmin realiza la inserción del primer usuario con privilegios máximos.
 // Recibe el hash ya procesado por la capa de aplicación para mantener la responsabilidad de cifrado fuera del adaptador.
-func (r *seguridadPostgresRepository) CrearUsuarioAdmin(ctx context.Context, username, email, passwordHash, rolID string) (*entity.Usuario, error) {
+func (r *seguridadPostgresRepository) CrearUsuarioAdmin(ctx context.Context, username, email, passwordHash, rolID, nombre, apellido string) (*entity.Usuario, error) {
     query := `
-        INSERT INTO dbgs_schema.usuarios (username, email, password_hash, rol_id, es_tecnico, estado)
-        VALUES ($1, $2, $3, $4, true, true)
-        RETURNING id, username, email, rol_id, es_tecnico, estado, created_at, updated_at
+        INSERT INTO dbgs_schema.usuarios (username, email, password_hash, rol_id, nombre, apellido, es_tecnico, estado)
+        VALUES ($1, $2, $3, $4, $5, $6, true, true)
+        RETURNING id, username, email, nombre, apellido, rol_id, es_tecnico, estado, created_at, updated_at
     `
 	
     var u entity.Usuario
-    err := r.db.QueryRowContext(ctx, query, username, email, passwordHash, rolID).Scan(
-        &u.ID, &u.Username, &u.Email, &u.RolID, &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt,
+    err := r.db.QueryRowContext(ctx, query, username, email, passwordHash, rolID, nombre, apellido).Scan(
+        &u.ID, &u.Username, &u.Email, &u.Nombre, &u.Apellido, &u.RolID, &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt,
     )
 
     if err != nil {
@@ -345,7 +345,7 @@ func (r *seguridadPostgresRepository) CrearUsuario(ctx context.Context, username
 
 func (r *seguridadPostgresRepository) ListarUsuarios(ctx context.Context) ([]entity.Usuario, error) {
     query := `
-        SELECT u.id, u.username, u.email, u.rol_id, COALESCE(r.nombre,'') AS rol_nombre,
+        SELECT u.id, u.username, u.email, u.nombre, u.apellido, u.rol_id, COALESCE(r.nombre,'') AS rol_nombre,
                u.es_tecnico, u.estado, u.created_at, u.updated_at
         FROM dbgs_schema.usuarios u
         LEFT JOIN dbgs_schema.roles r ON r.id = u.rol_id
@@ -361,7 +361,7 @@ func (r *seguridadPostgresRepository) ListarUsuarios(ctx context.Context) ([]ent
     var usuarios []entity.Usuario
     for rows.Next() {
         var u entity.Usuario
-        if err := rows.Scan(&u.ID, &u.Username, &u.Email, &u.RolID, &u.Rol.Nombre,
+        if err := rows.Scan(&u.ID, &u.Username, &u.Email, &u.Nombre, &u.Apellido, &u.RolID, &u.Rol.Nombre,
             &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt); err != nil {
             return nil, entity.ErrErrorInterno
         }
@@ -372,7 +372,7 @@ func (r *seguridadPostgresRepository) ListarUsuarios(ctx context.Context) ([]ent
 
 func (r *seguridadPostgresRepository) ObtenerUsuarioPorID(ctx context.Context, id string) (*entity.Usuario, error) {
     query := `
-        SELECT u.id, u.username, u.email, u.rol_id, COALESCE(r.nombre,'') AS rol_nombre,
+        SELECT u.id, u.username, u.email, u.nombre, u.apellido, u.rol_id, COALESCE(r.nombre,'') AS rol_nombre,
                u.es_tecnico, u.estado, u.created_at, u.updated_at
         FROM dbgs_schema.usuarios u
         LEFT JOIN dbgs_schema.roles r ON r.id = u.rol_id
@@ -380,7 +380,7 @@ func (r *seguridadPostgresRepository) ObtenerUsuarioPorID(ctx context.Context, i
     `
     var u entity.Usuario
     err := r.db.QueryRowContext(ctx, query, id).
-        Scan(&u.ID, &u.Username, &u.Email, &u.RolID, &u.Rol.Nombre,
+        Scan(&u.ID, &u.Username, &u.Email, &u.Nombre, &u.Apellido, &u.RolID, &u.Rol.Nombre,
             &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt)
     if err != nil {
         if err == sql.ErrNoRows {
