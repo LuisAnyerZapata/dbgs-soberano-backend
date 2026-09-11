@@ -21,7 +21,7 @@ func NewSeguridadPostgresRepository(db *sql.DB) repository.SeguridadRepository {
 
 func (r *seguridadPostgresRepository) ObtenerUsuarioPorUsername(ctx context.Context, username string) (*entity.Usuario, error) {
 	query := `
-		SELECT id, username, email, nombre, apellido, rol_id, es_tecnico, estado, created_at, updated_at
+		SELECT id, username, email, COALESCE(nombre,'') AS nombre, COALESCE(apellido,'') AS apellido, rol_id, es_tecnico, estado, created_at, updated_at
 		FROM dbgs_schema.usuarios
 		WHERE username = $1
 	`
@@ -52,7 +52,7 @@ func (r *seguridadPostgresRepository) AutenticarUsuario(ctx context.Context, use
 
 	// El login se realiza únicamente por correo electrónico (insensible a mayúsculas).
 	query := `
-		SELECT id, username, email, password_hash, nombre, apellido, rol_id, es_tecnico, estado, created_at, updated_at
+		SELECT id, username, email, password_hash, COALESCE(nombre,'') AS nombre, COALESCE(apellido,'') AS apellido, rol_id, es_tecnico, estado, created_at, updated_at
 		FROM dbgs_schema.usuarios
 		WHERE LOWER(email) = LOWER($1)
 	`
@@ -345,7 +345,7 @@ func (r *seguridadPostgresRepository) CrearUsuario(ctx context.Context, username
 
 func (r *seguridadPostgresRepository) ListarUsuarios(ctx context.Context) ([]entity.Usuario, error) {
     query := `
-        SELECT u.id, u.username, u.email, u.nombre, u.apellido, u.rol_id, COALESCE(r.nombre,'') AS rol_nombre,
+        SELECT u.id, u.username, u.email, COALESCE(u.nombre,'') AS nombre, COALESCE(u.apellido,'') AS apellido, u.rol_id, COALESCE(r.nombre,'') AS rol_nombre,
                u.es_tecnico, u.estado, u.created_at, u.updated_at
         FROM dbgs_schema.usuarios u
         LEFT JOIN dbgs_schema.roles r ON r.id = u.rol_id
@@ -372,7 +372,7 @@ func (r *seguridadPostgresRepository) ListarUsuarios(ctx context.Context) ([]ent
 
 func (r *seguridadPostgresRepository) ObtenerUsuarioPorID(ctx context.Context, id string) (*entity.Usuario, error) {
     query := `
-        SELECT u.id, u.username, u.email, u.nombre, u.apellido, u.rol_id, COALESCE(r.nombre,'') AS rol_nombre,
+        SELECT u.id, u.username, u.email, COALESCE(u.nombre,'') AS nombre, COALESCE(u.apellido,'') AS apellido, u.rol_id, COALESCE(r.nombre,'') AS rol_nombre,
                u.es_tecnico, u.estado, u.created_at, u.updated_at
         FROM dbgs_schema.usuarios u
         LEFT JOIN dbgs_schema.roles r ON r.id = u.rol_id
