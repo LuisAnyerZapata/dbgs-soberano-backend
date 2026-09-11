@@ -24,6 +24,9 @@ type SeguridadRepository interface {
     // Si no existe, lo crea. Si existe, devuelve su ID. Vital para el Bootstrapping sin dependencia de Seeds.
     AsegurarRolSuperAdmin(ctx context.Context) (string, error)
 
+    // AsegurarRolServicio garantiza que el rol SERVICE_ACCOUNT exista (auto-registro de cuentas de servicio).
+    AsegurarRolServicio(ctx context.Context) (string, error)
+
     // CRUD de Roles
     CrearRol(ctx context.Context, nombre, descripcion string) (*entity.Rol, error)
     ListarRoles(ctx context.Context) ([]entity.Rol, error)
@@ -37,7 +40,7 @@ type SeguridadRepository interface {
     ListarPermisosRol(ctx context.Context, rolID string) ([]string, error)
 
     // CRUD de Usuarios
-    CrearUsuario(ctx context.Context, username, email, passwordHash, rolID string, esTecnico bool) (*entity.Usuario, error)
+    CrearUsuario(ctx context.Context, username, email, passwordHash, rolID string, esTecnico bool, nombre, apellido string) (*entity.Usuario, error)
     ListarUsuarios(ctx context.Context) ([]entity.Usuario, error)
     ObtenerUsuarioPorID(ctx context.Context, id string) (*entity.Usuario, error)
     ActualizarUsuario(ctx context.Context, id, email, rolID string, esTecnico, estado bool) error

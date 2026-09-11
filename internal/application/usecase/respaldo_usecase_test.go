@@ -119,7 +119,11 @@ func (s *stubSeguridadPermisos) CrearUsuarioAdmin(ctx context.Context, username,
 	return &entity.Usuario{Username: username}, nil
 }
 func (s *stubSeguridadPermisos) AsegurarRolSuperAdmin(ctx context.Context) (string, error) {
-	return "rol-admin", nil
+	return "rol-admin-id", nil
+}
+
+func (s *stubSeguridadPermisos) AsegurarRolServicio(ctx context.Context) (string, error) {
+	return "r-service", nil
 }
 
 func (s *stubSeguridadPermisos) CrearRol(ctx context.Context, nombre, descripcion string) (*entity.Rol, error) {
@@ -147,8 +151,8 @@ func (s *stubSeguridadPermisos) ListarPermisosRol(ctx context.Context, rolID str
 	return nil, nil
 }
 
-func (s *stubSeguridadPermisos) CrearUsuario(ctx context.Context, username, email, passwordHash, rolID string, esTecnico bool) (*entity.Usuario, error) {
-	return &entity.Usuario{ID: "stub-user", Username: username, Email: email, RolID: rolID, EsTecnico: esTecnico, Estado: true}, nil
+func (s *stubSeguridadPermisos) CrearUsuario(ctx context.Context, username, email, passwordHash, rolID string, esTecnico bool, nombre, apellido string) (*entity.Usuario, error) {
+	return &entity.Usuario{ID: "stub-user", Username: username, Email: email, Nombre: nombre, Apellido: apellido, RolID: rolID, EsTecnico: esTecnico, Estado: true}, nil
 }
 func (s *stubSeguridadPermisos) ListarUsuarios(ctx context.Context) ([]entity.Usuario, error) {
 	return nil, nil

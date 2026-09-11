@@ -174,6 +174,35 @@ func (r *seguridadPostgresRepository) AsegurarRolSuperAdmin(ctx context.Context)
     return id, nil
 }
 
+// AsegurarRolServicio garantiza la existencia del rol SERVICE_ACCOUNT (cuentas
+// de servicio creadas por auto-registro). Si ya existe (por nombre) devuelve su ID;
+// si no, lo crea adjudicando un UUID soberano fijo.
+func (r *seguridadPostgresRepository) AsegurarRolServicio(ctx context.Context) (string, error) {
+    const rolID = "22222222-2222-2222-2222-222222222222"
+    const rolNombre = "SERVICE_ACCOUNT"
+
+    var id string
+    err := r.db.QueryRowContext(ctx,
+        `SELECT id FROM dbgs_schema.roles WHERE nombre = $1 LIMIT 1`, rolNombre).Scan(&id)
+    if err == nil {
+        return id, nil
+    }
+    if !errors.Is(err, sql.ErrNoRows) {
+        log.Printf("AsegurarRolServicio: error al buscar rol: %v", err)
+        return "", entity.ErrErrorInterno
+    }
+
+    err = r.db.QueryRowContext(ctx,
+        `INSERT INTO dbgs_schema.roles (id, nombre, descripcion, estado)
+         VALUES ($1, $2, 'Cuenta de servicio para consumo de APIs públicas', true)
+         RETURNING id`, rolID, rolNombre).Scan(&id)
+    if err != nil {
+        log.Printf("AsegurarRolServicio: error al insertar rol: %v", err)
+        return "", entity.ErrErrorInterno
+    }
+    return id, nil
+}
+
 // CrearRol inserta un nuevo rol en la base de datos
 func (r *seguridadPostgresRepository) CrearRol(ctx context.Context, nombre, descripcion string) (*entity.Rol, error) {
     query := `
@@ -327,15 +356,15 @@ func (r *seguridadPostgresRepository) ListarPermisosRol(ctx context.Context, rol
 // CRUD DE USUARIOS
 // =========================================================================================================
 
-func (r *seguridadPostgresRepository) CrearUsuario(ctx context.Context, username, email, passwordHash, rolID string, esTecnico bool) (*entity.Usuario, error) {
+func (r *seguridadPostgresRepository) CrearUsuario(ctx context.Context, username, email, passwordHash, rolID string, esTecnico bool, nombre, apellido string) (*entity.Usuario, error) {
     query := `
-        INSERT INTO dbgs_schema.usuarios (username, email, password_hash, rol_id, es_tecnico, estado)
-        VALUES ($1, $2, $3, $4, $5, true)
-        RETURNING id, username, email, rol_id, es_tecnico, estado, created_at, updated_at
+        INSERT INTO dbgs_schema.usuarios (username, email, password_hash, rol_id, nombre, apellido, es_tecnico, estado)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, true)
+        RETURNING id, username, email, COALESCE(nombre,'') AS nombre, COALESCE(apellido,'') AS apellido, rol_id, es_tecnico, estado, created_at, updated_at
     `
     var u entity.Usuario
-    err := r.db.QueryRowContext(ctx, query, username, email, passwordHash, rolID, esTecnico).
-        Scan(&u.ID, &u.Username, &u.Email, &u.RolID, &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt)
+    err := r.db.QueryRowContext(ctx, query, username, email, passwordHash, rolID, nombre, apellido, esTecnico).
+        Scan(&u.ID, &u.Username, &u.Email, &u.Nombre, &u.Apellido, &u.RolID, &u.EsTecnico, &u.Estado, &u.CreatedAt, &u.UpdatedAt)
     if err != nil {
         log.Printf("ERROR EN BD (Seguridad.CrearUsuario): %v", err)
         return nil, entity.ErrErrorInterno

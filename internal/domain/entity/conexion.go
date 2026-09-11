@@ -62,3 +62,16 @@ func (a *ApiPublicada) EsValido() error {
 	}
 	return nil
 }
+
+// ApiAsignacion vincula una API de servicio a una cuenta específica.
+// El acceso a una API se otorga de forma directa por cuenta (usuario).
+type ApiAsignacion struct {
+	APIID     string    `json:"api_id"`
+	UsuarioID string    `json:"usuario_id"`
+	Username  string    `json:"username"`
+	Nombre    string    `json:"nombre"`
+	Apellido  string    `json:"apellido"`
+	Email     string    `json:"email"`
+	CreatedBy string    `json:"creada_por"`
+	CreatedAt time.Time `json:"created_at"`
+}

@@ -98,15 +98,18 @@ func NewConexionUseCase(
 }
 
 // NewApiPublicadaUseCase instancia el caso de uso de APIs públicas reutilizando
-// el repositorio de conexiones (para resolver el nombre de la conexión padre).
+// el repositorio de conexiones (para resolver el nombre de la conexión padre)
+// y el adaptador de conexiones externas (para ejecutar consultas al consumir la API).
 func NewApiPublicadaUseCase(
 	repo repository.ApiPublicadaRepository,
 	conexionRepo repository.ConexionRepository,
+	externa port.ConexionExternaPort,
 	secret string,
 ) port.ApiPublicadaPort {
 	return &conexionUseCase{
 		apiRepo:      repo,
 		conexionRepo: conexionRepo,
+		externa:      externa,
 		cifrador:     newConexionCifrador(secret),
 	}
 }
@@ -347,4 +350,71 @@ func (u *conexionUseCase) EliminarApi(ctx context.Context, id string) error {
 		return domain.InvalidArgument
 	}
 	return u.apiRepo.Eliminar(ctx, id)
+}
+
+// =========================================================================================================
+// ASIGNACIÓN DE APIs A CUENTAS DE SERVICIO
+// =========================================================================================================
+
+// AsignarApi otorga acceso a una API publicada a una cuenta (usuario) concreta.
+func (u *conexionUseCase) AsignarApi(ctx context.Context, apiID, usuarioID, creadoPor string) error {
+	if apiID == "" || usuarioID == "" {
+		return domain.InvalidArgument
+	}
+	if _, err := u.apiRepo.ObtenerPorID(ctx, apiID); err != nil {
+		return err
+	}
+	return u.apiRepo.AsignarUsuario(ctx, apiID, usuarioID, creadoPor)
+}
+
+// QuitarAsignacionApi revoca el acceso de una cuenta a una API publicada.
+func (u *conexionUseCase) QuitarAsignacionApi(ctx context.Context, apiID, usuarioID string) error {
+	if apiID == "" || usuarioID == "" {
+		return domain.InvalidArgument
+	}
+	return u.apiRepo.QuitarAsignacion(ctx, apiID, usuarioID)
+}
+
+// ListarAsignacionesApi devuelve las cuentas asignadas a una API publicada.
+func (u *conexionUseCase) ListarAsignacionesApi(ctx context.Context, apiID string) ([]entity.ApiAsignacion, error) {
+	if apiID == "" {
+		return nil, domain.InvalidArgument
+	}
+	return u.apiRepo.ListarAsignaciones(ctx, apiID)
+}
+
+// ListarMisApis devuelve las APIs publicadas y activas asignadas a un usuario dado.
+func (u *conexionUseCase) ListarMisApis(ctx context.Context, usuarioID string) ([]entity.ApiPublicada, error) {
+	if usuarioID == "" {
+		return nil, domain.InvalidArgument
+	}
+	return u.apiRepo.ListarApisDeUsuario(ctx, usuarioID)
+}
+
+// ConsultarApiPublica ejecuta una consulta sobre una API publicada usando un api_key,
+// sin token de sesión. Se usa para validar credenciales desde la consola de la cuenta
+// de servicio y desde el endpoint público REST.
+func (u *conexionUseCase) ConsultarApiPublica(ctx context.Context, slug, apiKey string, limit, offset int) (*port.TablaExterna, error) {
+	a, err := u.apiRepo.ObtenerPorSlug(ctx, slug)
+	if err != nil {
+		return nil, err
+	}
+	if !a.Active {
+		return nil, domain.PermissionDenied
+	}
+	if a.APIKey != apiKey {
+		return nil, domain.PermissionDenied
+	}
+	conn, err := u.conexionRepo.ObtenerPorID(ctx, a.ConnectionID)
+	if err != nil {
+		return nil, err
+	}
+	creds, err := u.credenciales(conn, "")
+	if err != nil {
+		return nil, err
+	}
+	if limit <= 0 || limit > a.MaxRows {
+		limit = a.MaxRows
+	}
+	return u.externa.ExplorarDatos(ctx, creds, a.Schema, a.Table, limit, offset)
 }

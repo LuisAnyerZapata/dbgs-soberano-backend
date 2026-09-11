@@ -96,3 +96,68 @@ func (h *ApisHandler) EliminarApi(ctx context.Context, req *dbgsv1.EliminarApiRe
 	}
 	return &dbgsv1.EliminarApiResponse{Id: req.GetId(), Accion: "eliminada"}, nil
 }
+
+func (h *ApisHandler) AsignarApi(ctx context.Context, req *dbgsv1.AsignarApiRequest) (*dbgsv1.AsignacionApiResponse, error) {
+	if err := domain.ValidateUUID("id", req.GetId()); err != nil {
+		return nil, mapDomainErrorToGRPC(err)
+	}
+	if err := domain.ValidateUUID("usuario_id", req.GetUsuarioId()); err != nil {
+		return nil, mapDomainErrorToGRPC(err)
+	}
+	if err := h.useCase.AsignarApi(ctx, req.GetId(), req.GetUsuarioId(), usuarioIDFromCtx(ctx)); err != nil {
+		return nil, mapDomainErrorToGRPC(err)
+	}
+	return &dbgsv1.AsignacionApiResponse{ApiId: req.GetId(), UsuarioId: req.GetUsuarioId(), Mensaje: "Acceso concedido"}, nil
+}
+
+func (h *ApisHandler) QuitarAsignacionApi(ctx context.Context, req *dbgsv1.QuitarAsignacionApiRequest) (*dbgsv1.QuitarAsignacionApiResponse, error) {
+	if err := h.useCase.QuitarAsignacionApi(ctx, req.GetId(), req.GetUsuarioId()); err != nil {
+		return nil, mapDomainErrorToGRPC(err)
+	}
+	return &dbgsv1.QuitarAsignacionApiResponse{ApiId: req.GetId(), UsuarioId: req.GetUsuarioId(), Mensaje: "Acceso revocado"}, nil
+}
+
+func (h *ApisHandler) ListarAsignacionesApi(ctx context.Context, req *dbgsv1.ListarAsignacionesApiRequest) (*dbgsv1.ListarAsignacionesApiResponse, error) {
+	asignaciones, err := h.useCase.ListarAsignacionesApi(ctx, req.GetId())
+	if err != nil {
+		return nil, mapDomainErrorToGRPC(err)
+	}
+	var protoAsignaciones []*dbgsv1.AsignacionProto
+	for _, a := range asignaciones {
+		protoAsignaciones = append(protoAsignaciones, &dbgsv1.AsignacionProto{
+			UsuarioId: a.UsuarioID,
+			Username:  a.Username,
+			Nombre:    a.Nombre,
+			Apellido:  a.Apellido,
+			Email:     a.Email,
+		})
+	}
+	return &dbgsv1.ListarAsignacionesApiResponse{
+		Asignaciones: protoAsignaciones,
+		Total:        int64(len(protoAsignaciones)),
+	}, nil
+}
+
+func (h *ApisHandler) ListarMisApis(ctx context.Context, req *dbgsv1.ListarMisApisRequest) (*dbgsv1.ListarMisApisResponse, error) {
+	apis, err := h.useCase.ListarMisApis(ctx, usuarioIDFromCtx(ctx))
+	if err != nil {
+		return nil, mapDomainErrorToGRPC(err)
+	}
+	var protoApis []*dbgsv1.ApiPublicada
+	for _, a := range apis {
+		protoApis = append(protoApis, toApiProto(a))
+	}
+	return &dbgsv1.ListarMisApisResponse{
+		Apis:  protoApis,
+		Total: int64(len(protoApis)),
+	}, nil
+}
+
+// usuarioIDFromCtx devuelve el ID del usuario autenticado inyectado por el
+// interceptor de autenticación (domain.CtxKeyUsuario).
+func usuarioIDFromCtx(ctx context.Context) string {
+	if u, ok := ctx.Value(domain.CtxKeyUsuario).(*entity.Usuario); ok && u != nil {
+		return u.ID
+	}
+	return ""
+}

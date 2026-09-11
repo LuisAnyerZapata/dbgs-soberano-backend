@@ -64,6 +64,10 @@ func (s *stubSeguridadRepository) AsegurarRolSuperAdmin(ctx context.Context) (st
 	return s.rol.ID, nil
 }
 
+func (s *stubSeguridadRepository) AsegurarRolServicio(ctx context.Context) (string, error) {
+	return "r-service", nil
+}
+
 func (s *stubSeguridadRepository) CrearRol(ctx context.Context, nombre, descripcion string) (*entity.Rol, error) {
 	return &entity.Rol{ID: "stub-rol", Nombre: nombre, Descripcion: descripcion}, nil
 }
@@ -89,8 +93,9 @@ func (s *stubSeguridadRepository) ListarPermisosRol(ctx context.Context, rolID s
 	return nil, nil
 }
 
-func (s *stubSeguridadRepository) CrearUsuario(ctx context.Context, username, email, passwordHash, rolID string, esTecnico bool) (*entity.Usuario, error) {
-	return &entity.Usuario{ID: "stub-user", Username: username, Email: email, RolID: rolID, EsTecnico: esTecnico, Estado: true}, nil
+func (s *stubSeguridadRepository) CrearUsuario(ctx context.Context, username, email, passwordHash, rolID string, esTecnico bool, nombre, apellido string) (*entity.Usuario, error) {
+	s.usuario = &entity.Usuario{ID: "stub-user", Username: username, Email: email, Nombre: nombre, Apellido: apellido, RolID: rolID, EsTecnico: esTecnico, Estado: true}
+	return s.usuario, nil
 }
 func (s *stubSeguridadRepository) ListarUsuarios(ctx context.Context) ([]entity.Usuario, error) {
 	return nil, nil
@@ -177,6 +182,37 @@ func TestEjecutarSetupPersisteNombreYApellido(t *testing.T) {
 	}
 	if repo.usuario.Nombre != "Carlos" || repo.usuario.Apellido != "Mendoza" {
 		t.Fatalf("EjecutarSetup() nombre/apellido = %q/%q, want Carlos/Mendoza",
+			repo.usuario.Nombre, repo.usuario.Apellido)
+	}
+}
+
+func TestRegistrarCuentaServicioCreaCuentaActiviva(t *testing.T) {
+	repo := &stubSeguridadRepository{}
+	uc := NewSeguridadUseCase(repo, "secreto-de-prueba", 60)
+
+	result, err := uc.RegistrarCuentaServicio(context.Background(), port.RegistrarCuentaServicioInput{
+		Nombre:   "Instituto",
+		Apellido: "Geografico",
+		Email:    "institutog@pnu.gob.ve",
+		Password: "PassSegura123!",
+	})
+	if err != nil {
+		t.Fatalf("RegistrarCuentaServicio() error = %v", err)
+	}
+	if result == nil || result.ID == "" {
+		t.Fatal("RegistrarCuentaServicio() debe devolver un ID de usuario")
+	}
+	if result.Username != "institutog" {
+		t.Fatalf("RegistrarCuentaServicio() username = %q, want institutog", result.Username)
+	}
+	if result.Rol != "SERVICE_ACCOUNT" {
+		t.Fatalf("RegistrarCuentaServicio() rol = %q, want SERVICE_ACCOUNT", result.Rol)
+	}
+	if repo.usuario == nil || !repo.usuario.EsTecnico {
+		t.Fatal("RegistrarCuentaServicio() debe crear cuenta técnica")
+	}
+	if repo.usuario.Nombre != "Instituto" || repo.usuario.Apellido != "Geografico" {
+		t.Fatalf("RegistrarCuentaServicio() nombre/apellido = %q/%q, want Instituto/Geografico",
 			repo.usuario.Nombre, repo.usuario.Apellido)
 	}
 }

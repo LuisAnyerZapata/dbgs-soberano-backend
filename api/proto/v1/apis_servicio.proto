@@ -41,6 +41,35 @@ service ApisService {
       delete: "/v1/apis/{id}"
     };
   }
+
+  // Asignar una API a una cuenta (acceso directo por usuario).
+  rpc AsignarApi (AsignarApiRequest) returns (AsignacionApiResponse) {
+    option (google.api.http) = {
+      post: "/v1/apis/{id}/asignaciones"
+      body: "*"
+    };
+  }
+
+  // Listar las cuentas a las que se les ha asignado una API.
+  rpc ListarAsignacionesApi (ListarAsignacionesApiRequest) returns (ListarAsignacionesApiResponse) {
+    option (google.api.http) = {
+      get: "/v1/apis/{id}/asignaciones"
+    };
+  }
+
+  // Quitar el acceso a una API de una cuenta.
+  rpc QuitarAsignacionApi (QuitarAsignacionApiRequest) returns (QuitarAsignacionApiResponse) {
+    option (google.api.http) = {
+      delete: "/v1/apis/{id}/asignaciones/{usuario_id}"
+    };
+  }
+
+  // API consumidora: devuelve las APIs asignadas a la cuenta autenticada.
+  rpc ListarMisApis (ListarMisApisRequest) returns (ListarMisApisResponse) {
+    option (google.api.http) = {
+      get: "/v1/apis/mis-asignadas"
+    };
+  }
 }
 
 // API pública registrada sobre una tabla externa.
@@ -101,4 +130,56 @@ message EliminarApiResponse {
 
 message ApiResponse {
   ApiPublicada api = 1;
+}
+
+// --- Asignaciones de APIs a cuentas ---
+
+message AsignarApiRequest {
+  string id = 1;
+  string usuario_id = 2;
+}
+
+message AsignacionApiResponse {
+  string api_id = 1;
+  string usuario_id = 2;
+  string mensaje = 3;
+}
+
+message AsignacionProto {
+  string usuario_id = 1;
+  string username = 2;
+  string nombre = 3;
+  string apellido = 4;
+  string email = 5;
+}
+
+message ListarAsignacionesApiRequest {
+  string id = 1;
+}
+
+message ListarAsignacionesApiResponse {
+  repeated AsignacionProto asignaciones = 1;
+  int64 total = 2;
+}
+
+message QuitarAsignacionApiRequest {
+  string id = 1;
+  string usuario_id = 2;
+}
+
+message QuitarAsignacionApiResponse {
+  string api_id = 1;
+  string usuario_id = 2;
+  string mensaje = 3;
+}
+
+// "Mis APIs": APIs asignadas a la cuenta autenticada.
+message ListarMisApisRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+
+message ListarMisApisResponse {
+  repeated ApiPublicada apis = 1;
+  int64 total = 2;
 }

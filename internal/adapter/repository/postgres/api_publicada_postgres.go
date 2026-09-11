@@ -106,3 +106,84 @@ func getApiOrNotFound(row *sql.Row) (*entity.ApiPublicada, error) {
 	}
 	return a, nil
 }
+
+func (r *apiPublicadaPostgresRepository) ObtenerPorSlug(ctx context.Context, slug string) (*entity.ApiPublicada, error) {
+	row := r.db.QueryRowContext(ctx, `SELECT `+apiCols+` FROM dbgs_schema.apis_publicadas WHERE slug=$1`, slug)
+	return getApiOrNotFound(row)
+}
+
+func (r *apiPublicadaPostgresRepository) AsignarUsuario(ctx context.Context, apiID, usuarioID, creadoPor string) error {
+	query := `INSERT INTO dbgs_schema.apis_asignaciones (api_id, usuario_id, creada_por)
+		VALUES ($1, $2, $3) ON CONFLICT (api_id, usuario_id) DO NOTHING`
+	if _, err := r.db.ExecContext(ctx, query, apiID, usuarioID, creadoPor); err != nil {
+		log.Printf("apiPublicadaPostgresRepository.AsignarUsuario exec error: %v", err)
+		if isUniqueViolation(err) {
+			return entity.ErrCodigoDuplicado
+		}
+		return entity.ErrErrorInterno
+	}
+	return nil
+}
+
+func (r *apiPublicadaPostgresRepository) QuitarAsignacion(ctx context.Context, apiID, usuarioID string) error {
+	query := `DELETE FROM dbgs_schema.apis_asignaciones WHERE api_id=$1 AND usuario_id=$2`
+	if _, err := r.db.ExecContext(ctx, query, apiID, usuarioID); err != nil {
+		log.Printf("apiPublicadaPostgresRepository.QuitarAsignacion exec error: %v", err)
+		return entity.ErrErrorInterno
+	}
+	return nil
+}
+
+func (r *apiPublicadaPostgresRepository) ListarAsignaciones(ctx context.Context, apiID string) ([]entity.ApiAsignacion, error) {
+	query := `
+		SELECT a.api_id, a.usuario_id, u.username, COALESCE(u.nombre,'') AS nombre, COALESCE(u.apellido,'') AS apellido, COALESCE(u.email,'') AS email, a.creada_por, a.created_at
+		FROM dbgs_schema.apis_asignaciones a
+		JOIN dbgs_schema.usuarios u ON u.id = a.usuario_id
+		WHERE a.api_id = $1
+		ORDER BY u.username
+	`
+	rows, err := r.db.QueryContext(ctx, query, apiID)
+	if err != nil {
+		log.Printf("apiPublicadaPostgresRepository.ListarAsignaciones query error: %v", err)
+		return nil, entity.ErrErrorInterno
+	}
+	defer rows.Close()
+
+	var list []entity.ApiAsignacion
+	for rows.Next() {
+		var as entity.ApiAsignacion
+		if err := rows.Scan(&as.APIID, &as.UsuarioID, &as.Username, &as.Nombre, &as.Apellido, &as.Email, &as.CreatedBy, &as.CreatedAt); err != nil {
+			log.Printf("apiPublicadaPostgresRepository.ListarAsignaciones scan error: %v", err)
+			return nil, entity.ErrErrorInterno
+		}
+		list = append(list, as)
+	}
+	return list, nil
+}
+
+func (r *apiPublicadaPostgresRepository) ListarApisDeUsuario(ctx context.Context, usuarioID string) ([]entity.ApiPublicada, error) {
+	query := `
+		SELECT DISTINCT ap.id, ap.nombre, ap.descripcion, ap.slug, ap.conexion_id, ap.conexion_nombre, ap.esquema, ap.tabla, ap.max_filas, ap.activa, ap.api_key, ap.endpoint, ap.created_at, ap.created_by
+		FROM dbgs_schema.apis_publicadas ap
+		JOIN dbgs_schema.apis_asignaciones aa ON aa.api_id = ap.id
+		WHERE aa.usuario_id = $1 AND ap.activa = true
+		ORDER BY ap.created_at DESC
+	`
+	rows, err := r.db.QueryContext(ctx, query, usuarioID)
+	if err != nil {
+		log.Printf("apiPublicadaPostgresRepository.ListarApisDeUsuario query error: %v", err)
+		return nil, entity.ErrErrorInterno
+	}
+	defer rows.Close()
+
+	var list []entity.ApiPublicada
+	for rows.Next() {
+		a, err := scanApi(rows)
+		if err != nil {
+			log.Printf("apiPublicadaPostgresRepository.ListarApisDeUsuario scan error: %v", err)
+			return nil, entity.ErrErrorInterno
+		}
+		list = append(list, *a)
+	}
+	return list, nil
+}

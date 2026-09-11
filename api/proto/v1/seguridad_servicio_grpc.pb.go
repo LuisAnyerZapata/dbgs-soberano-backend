@@ -19,24 +19,25 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SeguridadService_GetSetupStatus_FullMethodName        = "/dbgs.v1.SeguridadService/GetSetupStatus"
-	SeguridadService_CreateSetup_FullMethodName           = "/dbgs.v1.SeguridadService/CreateSetup"
-	SeguridadService_Login_FullMethodName                 = "/dbgs.v1.SeguridadService/Login"
-	SeguridadService_ValidarToken_FullMethodName          = "/dbgs.v1.SeguridadService/ValidarToken"
-	SeguridadService_VerificarPermiso_FullMethodName      = "/dbgs.v1.SeguridadService/VerificarPermiso"
-	SeguridadService_CrearRol_FullMethodName              = "/dbgs.v1.SeguridadService/CrearRol"
-	SeguridadService_ListarRoles_FullMethodName           = "/dbgs.v1.SeguridadService/ListarRoles"
-	SeguridadService_ObtenerRol_FullMethodName            = "/dbgs.v1.SeguridadService/ObtenerRol"
-	SeguridadService_ActualizarRol_FullMethodName         = "/dbgs.v1.SeguridadService/ActualizarRol"
-	SeguridadService_EliminarRol_FullMethodName           = "/dbgs.v1.SeguridadService/EliminarRol"
-	SeguridadService_VincularPermisoRol_FullMethodName    = "/dbgs.v1.SeguridadService/VincularPermisoRol"
-	SeguridadService_DesvincularPermisoRol_FullMethodName = "/dbgs.v1.SeguridadService/DesvincularPermisoRol"
-	SeguridadService_ListarPermisosRol_FullMethodName     = "/dbgs.v1.SeguridadService/ListarPermisosRol"
-	SeguridadService_CrearUsuario_FullMethodName          = "/dbgs.v1.SeguridadService/CrearUsuario"
-	SeguridadService_ListarUsuarios_FullMethodName        = "/dbgs.v1.SeguridadService/ListarUsuarios"
-	SeguridadService_ObtenerUsuario_FullMethodName        = "/dbgs.v1.SeguridadService/ObtenerUsuario"
-	SeguridadService_ActualizarUsuario_FullMethodName     = "/dbgs.v1.SeguridadService/ActualizarUsuario"
-	SeguridadService_EliminarUsuario_FullMethodName       = "/dbgs.v1.SeguridadService/EliminarUsuario"
+	SeguridadService_GetSetupStatus_FullMethodName          = "/dbgs.v1.SeguridadService/GetSetupStatus"
+	SeguridadService_CreateSetup_FullMethodName             = "/dbgs.v1.SeguridadService/CreateSetup"
+	SeguridadService_RegistrarCuentaServicio_FullMethodName = "/dbgs.v1.SeguridadService/RegistrarCuentaServicio"
+	SeguridadService_Login_FullMethodName                   = "/dbgs.v1.SeguridadService/Login"
+	SeguridadService_ValidarToken_FullMethodName            = "/dbgs.v1.SeguridadService/ValidarToken"
+	SeguridadService_VerificarPermiso_FullMethodName        = "/dbgs.v1.SeguridadService/VerificarPermiso"
+	SeguridadService_CrearRol_FullMethodName                = "/dbgs.v1.SeguridadService/CrearRol"
+	SeguridadService_ListarRoles_FullMethodName             = "/dbgs.v1.SeguridadService/ListarRoles"
+	SeguridadService_ObtenerRol_FullMethodName              = "/dbgs.v1.SeguridadService/ObtenerRol"
+	SeguridadService_ActualizarRol_FullMethodName           = "/dbgs.v1.SeguridadService/ActualizarRol"
+	SeguridadService_EliminarRol_FullMethodName             = "/dbgs.v1.SeguridadService/EliminarRol"
+	SeguridadService_VincularPermisoRol_FullMethodName      = "/dbgs.v1.SeguridadService/VincularPermisoRol"
+	SeguridadService_DesvincularPermisoRol_FullMethodName   = "/dbgs.v1.SeguridadService/DesvincularPermisoRol"
+	SeguridadService_ListarPermisosRol_FullMethodName       = "/dbgs.v1.SeguridadService/ListarPermisosRol"
+	SeguridadService_CrearUsuario_FullMethodName            = "/dbgs.v1.SeguridadService/CrearUsuario"
+	SeguridadService_ListarUsuarios_FullMethodName          = "/dbgs.v1.SeguridadService/ListarUsuarios"
+	SeguridadService_ObtenerUsuario_FullMethodName          = "/dbgs.v1.SeguridadService/ObtenerUsuario"
+	SeguridadService_ActualizarUsuario_FullMethodName       = "/dbgs.v1.SeguridadService/ActualizarUsuario"
+	SeguridadService_EliminarUsuario_FullMethodName         = "/dbgs.v1.SeguridadService/EliminarUsuario"
 )
 
 // SeguridadServiceClient is the client API for SeguridadService service.
@@ -49,6 +50,9 @@ type SeguridadServiceClient interface {
 	GetSetupStatus(ctx context.Context, in *GetSetupStatusRequest, opts ...grpc.CallOption) (*GetSetupStatusResponse, error)
 	// Crea el primer usuario SUPER_ADMIN. Solo se permite si el sistema no está inicializado.
 	CreateSetup(ctx context.Context, in *CreateSetupRequest, opts ...grpc.CallOption) (*LoginResponse, error)
+	// Registro público (sin autenticación): las instituciones crean su cuenta de
+	// servicio auto-aprovisionada (rol SERVICE_ACCOUNT, cuenta técnica activa).
+	RegistrarCuentaServicio(ctx context.Context, in *RegistrarCuentaServicioRequest, opts ...grpc.CallOption) (*RegistrarCuentaServicioResponse, error)
 	// Expone el endpoint como POST. 'body: "*"' indica que todo el JSON va en el cuerpo de la petición.
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginResponse, error)
 	ValidarToken(ctx context.Context, in *ValidarTokenRequest, opts ...grpc.CallOption) (*ValidarTokenResponse, error)
@@ -90,6 +94,16 @@ func (c *seguridadServiceClient) CreateSetup(ctx context.Context, in *CreateSetu
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(LoginResponse)
 	err := c.cc.Invoke(ctx, SeguridadService_CreateSetup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *seguridadServiceClient) RegistrarCuentaServicio(ctx context.Context, in *RegistrarCuentaServicioRequest, opts ...grpc.CallOption) (*RegistrarCuentaServicioResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RegistrarCuentaServicioResponse)
+	err := c.cc.Invoke(ctx, SeguridadService_RegistrarCuentaServicio_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -266,6 +280,9 @@ type SeguridadServiceServer interface {
 	GetSetupStatus(context.Context, *GetSetupStatusRequest) (*GetSetupStatusResponse, error)
 	// Crea el primer usuario SUPER_ADMIN. Solo se permite si el sistema no está inicializado.
 	CreateSetup(context.Context, *CreateSetupRequest) (*LoginResponse, error)
+	// Registro público (sin autenticación): las instituciones crean su cuenta de
+	// servicio auto-aprovisionada (rol SERVICE_ACCOUNT, cuenta técnica activa).
+	RegistrarCuentaServicio(context.Context, *RegistrarCuentaServicioRequest) (*RegistrarCuentaServicioResponse, error)
 	// Expone el endpoint como POST. 'body: "*"' indica que todo el JSON va en el cuerpo de la petición.
 	Login(context.Context, *LoginRequest) (*LoginResponse, error)
 	ValidarToken(context.Context, *ValidarTokenRequest) (*ValidarTokenResponse, error)
@@ -298,6 +315,9 @@ func (UnimplementedSeguridadServiceServer) GetSetupStatus(context.Context, *GetS
 }
 func (UnimplementedSeguridadServiceServer) CreateSetup(context.Context, *CreateSetupRequest) (*LoginResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateSetup not implemented")
+}
+func (UnimplementedSeguridadServiceServer) RegistrarCuentaServicio(context.Context, *RegistrarCuentaServicioRequest) (*RegistrarCuentaServicioResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RegistrarCuentaServicio not implemented")
 }
 func (UnimplementedSeguridadServiceServer) Login(context.Context, *LoginRequest) (*LoginResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Login not implemented")
@@ -400,6 +420,24 @@ func _SeguridadService_CreateSetup_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SeguridadServiceServer).CreateSetup(ctx, req.(*CreateSetupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SeguridadService_RegistrarCuentaServicio_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RegistrarCuentaServicioRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SeguridadServiceServer).RegistrarCuentaServicio(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SeguridadService_RegistrarCuentaServicio_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SeguridadServiceServer).RegistrarCuentaServicio(ctx, req.(*RegistrarCuentaServicioRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -706,6 +744,10 @@ var SeguridadService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateSetup",
 			Handler:    _SeguridadService_CreateSetup_Handler,
+		},
+		{
+			MethodName: "RegistrarCuentaServicio",
+			Handler:    _SeguridadService_RegistrarCuentaServicio_Handler,
 		},
 		{
 			MethodName: "Login",

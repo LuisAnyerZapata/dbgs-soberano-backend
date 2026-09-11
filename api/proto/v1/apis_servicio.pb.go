@@ -604,6 +604,507 @@ func (x *ApiResponse) GetApi() *ApiPublicada {
 	return nil
 }
 
+type AsignarApiRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	UsuarioId     string                 `protobuf:"bytes,2,opt,name=usuario_id,json=usuarioId,proto3" json:"usuario_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AsignarApiRequest) Reset() {
+	*x = AsignarApiRequest{}
+	mi := &file_apis_servicio_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AsignarApiRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AsignarApiRequest) ProtoMessage() {}
+
+func (x *AsignarApiRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apis_servicio_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AsignarApiRequest.ProtoReflect.Descriptor instead.
+func (*AsignarApiRequest) Descriptor() ([]byte, []int) {
+	return file_apis_servicio_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AsignarApiRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AsignarApiRequest) GetUsuarioId() string {
+	if x != nil {
+		return x.UsuarioId
+	}
+	return ""
+}
+
+type AsignacionApiResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ApiId         string                 `protobuf:"bytes,1,opt,name=api_id,json=apiId,proto3" json:"api_id,omitempty"`
+	UsuarioId     string                 `protobuf:"bytes,2,opt,name=usuario_id,json=usuarioId,proto3" json:"usuario_id,omitempty"`
+	Mensaje       string                 `protobuf:"bytes,3,opt,name=mensaje,proto3" json:"mensaje,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AsignacionApiResponse) Reset() {
+	*x = AsignacionApiResponse{}
+	mi := &file_apis_servicio_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AsignacionApiResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AsignacionApiResponse) ProtoMessage() {}
+
+func (x *AsignacionApiResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apis_servicio_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AsignacionApiResponse.ProtoReflect.Descriptor instead.
+func (*AsignacionApiResponse) Descriptor() ([]byte, []int) {
+	return file_apis_servicio_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *AsignacionApiResponse) GetApiId() string {
+	if x != nil {
+		return x.ApiId
+	}
+	return ""
+}
+
+func (x *AsignacionApiResponse) GetUsuarioId() string {
+	if x != nil {
+		return x.UsuarioId
+	}
+	return ""
+}
+
+func (x *AsignacionApiResponse) GetMensaje() string {
+	if x != nil {
+		return x.Mensaje
+	}
+	return ""
+}
+
+type AsignacionProto struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UsuarioId     string                 `protobuf:"bytes,1,opt,name=usuario_id,json=usuarioId,proto3" json:"usuario_id,omitempty"`
+	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	Nombre        string                 `protobuf:"bytes,3,opt,name=nombre,proto3" json:"nombre,omitempty"`
+	Apellido      string                 `protobuf:"bytes,4,opt,name=apellido,proto3" json:"apellido,omitempty"`
+	Email         string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AsignacionProto) Reset() {
+	*x = AsignacionProto{}
+	mi := &file_apis_servicio_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AsignacionProto) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AsignacionProto) ProtoMessage() {}
+
+func (x *AsignacionProto) ProtoReflect() protoreflect.Message {
+	mi := &file_apis_servicio_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AsignacionProto.ProtoReflect.Descriptor instead.
+func (*AsignacionProto) Descriptor() ([]byte, []int) {
+	return file_apis_servicio_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *AsignacionProto) GetUsuarioId() string {
+	if x != nil {
+		return x.UsuarioId
+	}
+	return ""
+}
+
+func (x *AsignacionProto) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *AsignacionProto) GetNombre() string {
+	if x != nil {
+		return x.Nombre
+	}
+	return ""
+}
+
+func (x *AsignacionProto) GetApellido() string {
+	if x != nil {
+		return x.Apellido
+	}
+	return ""
+}
+
+func (x *AsignacionProto) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+type ListarAsignacionesApiRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListarAsignacionesApiRequest) Reset() {
+	*x = ListarAsignacionesApiRequest{}
+	mi := &file_apis_servicio_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListarAsignacionesApiRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListarAsignacionesApiRequest) ProtoMessage() {}
+
+func (x *ListarAsignacionesApiRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apis_servicio_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListarAsignacionesApiRequest.ProtoReflect.Descriptor instead.
+func (*ListarAsignacionesApiRequest) Descriptor() ([]byte, []int) {
+	return file_apis_servicio_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListarAsignacionesApiRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type ListarAsignacionesApiResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Asignaciones  []*AsignacionProto     `protobuf:"bytes,1,rep,name=asignaciones,proto3" json:"asignaciones,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListarAsignacionesApiResponse) Reset() {
+	*x = ListarAsignacionesApiResponse{}
+	mi := &file_apis_servicio_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListarAsignacionesApiResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListarAsignacionesApiResponse) ProtoMessage() {}
+
+func (x *ListarAsignacionesApiResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apis_servicio_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListarAsignacionesApiResponse.ProtoReflect.Descriptor instead.
+func (*ListarAsignacionesApiResponse) Descriptor() ([]byte, []int) {
+	return file_apis_servicio_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListarAsignacionesApiResponse) GetAsignaciones() []*AsignacionProto {
+	if x != nil {
+		return x.Asignaciones
+	}
+	return nil
+}
+
+func (x *ListarAsignacionesApiResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+type QuitarAsignacionApiRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	UsuarioId     string                 `protobuf:"bytes,2,opt,name=usuario_id,json=usuarioId,proto3" json:"usuario_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuitarAsignacionApiRequest) Reset() {
+	*x = QuitarAsignacionApiRequest{}
+	mi := &file_apis_servicio_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuitarAsignacionApiRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuitarAsignacionApiRequest) ProtoMessage() {}
+
+func (x *QuitarAsignacionApiRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apis_servicio_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuitarAsignacionApiRequest.ProtoReflect.Descriptor instead.
+func (*QuitarAsignacionApiRequest) Descriptor() ([]byte, []int) {
+	return file_apis_servicio_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *QuitarAsignacionApiRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *QuitarAsignacionApiRequest) GetUsuarioId() string {
+	if x != nil {
+		return x.UsuarioId
+	}
+	return ""
+}
+
+type QuitarAsignacionApiResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ApiId         string                 `protobuf:"bytes,1,opt,name=api_id,json=apiId,proto3" json:"api_id,omitempty"`
+	UsuarioId     string                 `protobuf:"bytes,2,opt,name=usuario_id,json=usuarioId,proto3" json:"usuario_id,omitempty"`
+	Mensaje       string                 `protobuf:"bytes,3,opt,name=mensaje,proto3" json:"mensaje,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuitarAsignacionApiResponse) Reset() {
+	*x = QuitarAsignacionApiResponse{}
+	mi := &file_apis_servicio_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuitarAsignacionApiResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuitarAsignacionApiResponse) ProtoMessage() {}
+
+func (x *QuitarAsignacionApiResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apis_servicio_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuitarAsignacionApiResponse.ProtoReflect.Descriptor instead.
+func (*QuitarAsignacionApiResponse) Descriptor() ([]byte, []int) {
+	return file_apis_servicio_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *QuitarAsignacionApiResponse) GetApiId() string {
+	if x != nil {
+		return x.ApiId
+	}
+	return ""
+}
+
+func (x *QuitarAsignacionApiResponse) GetUsuarioId() string {
+	if x != nil {
+		return x.UsuarioId
+	}
+	return ""
+}
+
+func (x *QuitarAsignacionApiResponse) GetMensaje() string {
+	if x != nil {
+		return x.Mensaje
+	}
+	return ""
+}
+
+// "Mis APIs": APIs asignadas a la cuenta autenticada.
+type ListarMisApisRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Limit         int32                  `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
+	Offset        int32                  `protobuf:"varint,2,opt,name=offset,proto3" json:"offset,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListarMisApisRequest) Reset() {
+	*x = ListarMisApisRequest{}
+	mi := &file_apis_servicio_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListarMisApisRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListarMisApisRequest) ProtoMessage() {}
+
+func (x *ListarMisApisRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apis_servicio_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListarMisApisRequest.ProtoReflect.Descriptor instead.
+func (*ListarMisApisRequest) Descriptor() ([]byte, []int) {
+	return file_apis_servicio_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListarMisApisRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ListarMisApisRequest) GetOffset() int32 {
+	if x != nil {
+		return x.Offset
+	}
+	return 0
+}
+
+type ListarMisApisResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Apis          []*ApiPublicada        `protobuf:"bytes,1,rep,name=apis,proto3" json:"apis,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListarMisApisResponse) Reset() {
+	*x = ListarMisApisResponse{}
+	mi := &file_apis_servicio_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListarMisApisResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListarMisApisResponse) ProtoMessage() {}
+
+func (x *ListarMisApisResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apis_servicio_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListarMisApisResponse.ProtoReflect.Descriptor instead.
+func (*ListarMisApisResponse) Descriptor() ([]byte, []int) {
+	return file_apis_servicio_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListarMisApisResponse) GetApis() []*ApiPublicada {
+	if x != nil {
+		return x.Apis
+	}
+	return nil
+}
+
+func (x *ListarMisApisResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
 var File_apis_servicio_proto protoreflect.FileDescriptor
 
 const file_apis_servicio_proto_rawDesc = "" +
@@ -652,7 +1153,43 @@ const file_apis_servicio_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06accion\x18\x02 \x01(\tR\x06accion\"6\n" +
 	"\vApiResponse\x12'\n" +
-	"\x03api\x18\x01 \x01(\v2\x15.dbgs.v1.ApiPublicadaR\x03api2\xdc\x03\n" +
+	"\x03api\x18\x01 \x01(\v2\x15.dbgs.v1.ApiPublicadaR\x03api\"B\n" +
+	"\x11AsignarApiRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
+	"\n" +
+	"usuario_id\x18\x02 \x01(\tR\tusuarioId\"g\n" +
+	"\x15AsignacionApiResponse\x12\x15\n" +
+	"\x06api_id\x18\x01 \x01(\tR\x05apiId\x12\x1d\n" +
+	"\n" +
+	"usuario_id\x18\x02 \x01(\tR\tusuarioId\x12\x18\n" +
+	"\amensaje\x18\x03 \x01(\tR\amensaje\"\x96\x01\n" +
+	"\x0fAsignacionProto\x12\x1d\n" +
+	"\n" +
+	"usuario_id\x18\x01 \x01(\tR\tusuarioId\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x16\n" +
+	"\x06nombre\x18\x03 \x01(\tR\x06nombre\x12\x1a\n" +
+	"\bapellido\x18\x04 \x01(\tR\bapellido\x12\x14\n" +
+	"\x05email\x18\x05 \x01(\tR\x05email\".\n" +
+	"\x1cListarAsignacionesApiRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"s\n" +
+	"\x1dListarAsignacionesApiResponse\x12<\n" +
+	"\fasignaciones\x18\x01 \x03(\v2\x18.dbgs.v1.AsignacionProtoR\fasignaciones\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"K\n" +
+	"\x1aQuitarAsignacionApiRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
+	"\n" +
+	"usuario_id\x18\x02 \x01(\tR\tusuarioId\"m\n" +
+	"\x1bQuitarAsignacionApiResponse\x12\x15\n" +
+	"\x06api_id\x18\x01 \x01(\tR\x05apiId\x12\x1d\n" +
+	"\n" +
+	"usuario_id\x18\x02 \x01(\tR\tusuarioId\x12\x18\n" +
+	"\amensaje\x18\x03 \x01(\tR\amensaje\"D\n" +
+	"\x14ListarMisApisRequest\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\x05R\x05limit\x12\x16\n" +
+	"\x06offset\x18\x02 \x01(\x05R\x06offset\"X\n" +
+	"\x15ListarMisApisResponse\x12)\n" +
+	"\x04apis\x18\x01 \x03(\v2\x15.dbgs.v1.ApiPublicadaR\x04apis\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total2\xde\a\n" +
 	"\vApisService\x12O\n" +
 	"\bCrearApi\x12\x18.dbgs.v1.CrearApiRequest\x1a\x14.dbgs.v1.ApiResponse\"\x13\x82\xd3\xe4\x93\x02\r:\x01*\"\b/v1/apis\x12W\n" +
 	"\n" +
@@ -661,7 +1198,12 @@ const file_apis_servicio_proto_rawDesc = "" +
 	"\n" +
 	"ObtenerApi\x12\x1a.dbgs.v1.ObtenerApiRequest\x1a\x14.dbgs.v1.ApiResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/v1/apis/{id}\x12k\n" +
 	"\x10CambiarEstadoApi\x12 .dbgs.v1.CambiarEstadoApiRequest\x1a\x14.dbgs.v1.ApiResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\x1a\x14/v1/apis/{id}/estado\x12_\n" +
-	"\vEliminarApi\x12\x1b.dbgs.v1.EliminarApiRequest\x1a\x1c.dbgs.v1.EliminarApiResponse\"\x15\x82\xd3\xe4\x93\x02\x0f*\r/v1/apis/{id}B+Z)DBGS_SOBERANO_BACKEND/api/proto/v1;dbgsv1b\x06proto3"
+	"\vEliminarApi\x12\x1b.dbgs.v1.EliminarApiRequest\x1a\x1c.dbgs.v1.EliminarApiResponse\"\x15\x82\xd3\xe4\x93\x02\x0f*\r/v1/apis/{id}\x12o\n" +
+	"\n" +
+	"AsignarApi\x12\x1a.dbgs.v1.AsignarApiRequest\x1a\x1e.dbgs.v1.AsignacionApiResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/v1/apis/{id}/asignaciones\x12\x8a\x01\n" +
+	"\x15ListarAsignacionesApi\x12%.dbgs.v1.ListarAsignacionesApiRequest\x1a&.dbgs.v1.ListarAsignacionesApiResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/v1/apis/{id}/asignaciones\x12\x91\x01\n" +
+	"\x13QuitarAsignacionApi\x12#.dbgs.v1.QuitarAsignacionApiRequest\x1a$.dbgs.v1.QuitarAsignacionApiResponse\"/\x82\xd3\xe4\x93\x02)*'/v1/apis/{id}/asignaciones/{usuario_id}\x12n\n" +
+	"\rListarMisApis\x12\x1d.dbgs.v1.ListarMisApisRequest\x1a\x1e.dbgs.v1.ListarMisApisResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/v1/apis/mis-asignadasB+Z)DBGS_SOBERANO_BACKEND/api/proto/v1;dbgsv1b\x06proto3"
 
 var (
 	file_apis_servicio_proto_rawDescOnce sync.Once
@@ -675,38 +1217,57 @@ func file_apis_servicio_proto_rawDescGZIP() []byte {
 	return file_apis_servicio_proto_rawDescData
 }
 
-var file_apis_servicio_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_apis_servicio_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_apis_servicio_proto_goTypes = []any{
-	(*ApiPublicada)(nil),            // 0: dbgs.v1.ApiPublicada
-	(*CrearApiRequest)(nil),         // 1: dbgs.v1.CrearApiRequest
-	(*ListarApisRequest)(nil),       // 2: dbgs.v1.ListarApisRequest
-	(*ListarApisResponse)(nil),      // 3: dbgs.v1.ListarApisResponse
-	(*ObtenerApiRequest)(nil),       // 4: dbgs.v1.ObtenerApiRequest
-	(*CambiarEstadoApiRequest)(nil), // 5: dbgs.v1.CambiarEstadoApiRequest
-	(*EliminarApiRequest)(nil),      // 6: dbgs.v1.EliminarApiRequest
-	(*EliminarApiResponse)(nil),     // 7: dbgs.v1.EliminarApiResponse
-	(*ApiResponse)(nil),             // 8: dbgs.v1.ApiResponse
-	(*timestamppb.Timestamp)(nil),   // 9: google.protobuf.Timestamp
+	(*ApiPublicada)(nil),                  // 0: dbgs.v1.ApiPublicada
+	(*CrearApiRequest)(nil),               // 1: dbgs.v1.CrearApiRequest
+	(*ListarApisRequest)(nil),             // 2: dbgs.v1.ListarApisRequest
+	(*ListarApisResponse)(nil),            // 3: dbgs.v1.ListarApisResponse
+	(*ObtenerApiRequest)(nil),             // 4: dbgs.v1.ObtenerApiRequest
+	(*CambiarEstadoApiRequest)(nil),       // 5: dbgs.v1.CambiarEstadoApiRequest
+	(*EliminarApiRequest)(nil),            // 6: dbgs.v1.EliminarApiRequest
+	(*EliminarApiResponse)(nil),           // 7: dbgs.v1.EliminarApiResponse
+	(*ApiResponse)(nil),                   // 8: dbgs.v1.ApiResponse
+	(*AsignarApiRequest)(nil),             // 9: dbgs.v1.AsignarApiRequest
+	(*AsignacionApiResponse)(nil),         // 10: dbgs.v1.AsignacionApiResponse
+	(*AsignacionProto)(nil),               // 11: dbgs.v1.AsignacionProto
+	(*ListarAsignacionesApiRequest)(nil),  // 12: dbgs.v1.ListarAsignacionesApiRequest
+	(*ListarAsignacionesApiResponse)(nil), // 13: dbgs.v1.ListarAsignacionesApiResponse
+	(*QuitarAsignacionApiRequest)(nil),    // 14: dbgs.v1.QuitarAsignacionApiRequest
+	(*QuitarAsignacionApiResponse)(nil),   // 15: dbgs.v1.QuitarAsignacionApiResponse
+	(*ListarMisApisRequest)(nil),          // 16: dbgs.v1.ListarMisApisRequest
+	(*ListarMisApisResponse)(nil),         // 17: dbgs.v1.ListarMisApisResponse
+	(*timestamppb.Timestamp)(nil),         // 18: google.protobuf.Timestamp
 }
 var file_apis_servicio_proto_depIdxs = []int32{
-	9, // 0: dbgs.v1.ApiPublicada.created_at:type_name -> google.protobuf.Timestamp
-	0, // 1: dbgs.v1.ListarApisResponse.apis:type_name -> dbgs.v1.ApiPublicada
-	0, // 2: dbgs.v1.ApiResponse.api:type_name -> dbgs.v1.ApiPublicada
-	1, // 3: dbgs.v1.ApisService.CrearApi:input_type -> dbgs.v1.CrearApiRequest
-	2, // 4: dbgs.v1.ApisService.ListarApis:input_type -> dbgs.v1.ListarApisRequest
-	4, // 5: dbgs.v1.ApisService.ObtenerApi:input_type -> dbgs.v1.ObtenerApiRequest
-	5, // 6: dbgs.v1.ApisService.CambiarEstadoApi:input_type -> dbgs.v1.CambiarEstadoApiRequest
-	6, // 7: dbgs.v1.ApisService.EliminarApi:input_type -> dbgs.v1.EliminarApiRequest
-	8, // 8: dbgs.v1.ApisService.CrearApi:output_type -> dbgs.v1.ApiResponse
-	3, // 9: dbgs.v1.ApisService.ListarApis:output_type -> dbgs.v1.ListarApisResponse
-	8, // 10: dbgs.v1.ApisService.ObtenerApi:output_type -> dbgs.v1.ApiResponse
-	8, // 11: dbgs.v1.ApisService.CambiarEstadoApi:output_type -> dbgs.v1.ApiResponse
-	7, // 12: dbgs.v1.ApisService.EliminarApi:output_type -> dbgs.v1.EliminarApiResponse
-	8, // [8:13] is the sub-list for method output_type
-	3, // [3:8] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	18, // 0: dbgs.v1.ApiPublicada.created_at:type_name -> google.protobuf.Timestamp
+	0,  // 1: dbgs.v1.ListarApisResponse.apis:type_name -> dbgs.v1.ApiPublicada
+	0,  // 2: dbgs.v1.ApiResponse.api:type_name -> dbgs.v1.ApiPublicada
+	11, // 3: dbgs.v1.ListarAsignacionesApiResponse.asignaciones:type_name -> dbgs.v1.AsignacionProto
+	0,  // 4: dbgs.v1.ListarMisApisResponse.apis:type_name -> dbgs.v1.ApiPublicada
+	1,  // 5: dbgs.v1.ApisService.CrearApi:input_type -> dbgs.v1.CrearApiRequest
+	2,  // 6: dbgs.v1.ApisService.ListarApis:input_type -> dbgs.v1.ListarApisRequest
+	4,  // 7: dbgs.v1.ApisService.ObtenerApi:input_type -> dbgs.v1.ObtenerApiRequest
+	5,  // 8: dbgs.v1.ApisService.CambiarEstadoApi:input_type -> dbgs.v1.CambiarEstadoApiRequest
+	6,  // 9: dbgs.v1.ApisService.EliminarApi:input_type -> dbgs.v1.EliminarApiRequest
+	9,  // 10: dbgs.v1.ApisService.AsignarApi:input_type -> dbgs.v1.AsignarApiRequest
+	12, // 11: dbgs.v1.ApisService.ListarAsignacionesApi:input_type -> dbgs.v1.ListarAsignacionesApiRequest
+	14, // 12: dbgs.v1.ApisService.QuitarAsignacionApi:input_type -> dbgs.v1.QuitarAsignacionApiRequest
+	16, // 13: dbgs.v1.ApisService.ListarMisApis:input_type -> dbgs.v1.ListarMisApisRequest
+	8,  // 14: dbgs.v1.ApisService.CrearApi:output_type -> dbgs.v1.ApiResponse
+	3,  // 15: dbgs.v1.ApisService.ListarApis:output_type -> dbgs.v1.ListarApisResponse
+	8,  // 16: dbgs.v1.ApisService.ObtenerApi:output_type -> dbgs.v1.ApiResponse
+	8,  // 17: dbgs.v1.ApisService.CambiarEstadoApi:output_type -> dbgs.v1.ApiResponse
+	7,  // 18: dbgs.v1.ApisService.EliminarApi:output_type -> dbgs.v1.EliminarApiResponse
+	10, // 19: dbgs.v1.ApisService.AsignarApi:output_type -> dbgs.v1.AsignacionApiResponse
+	13, // 20: dbgs.v1.ApisService.ListarAsignacionesApi:output_type -> dbgs.v1.ListarAsignacionesApiResponse
+	15, // 21: dbgs.v1.ApisService.QuitarAsignacionApi:output_type -> dbgs.v1.QuitarAsignacionApiResponse
+	17, // 22: dbgs.v1.ApisService.ListarMisApis:output_type -> dbgs.v1.ListarMisApisResponse
+	14, // [14:23] is the sub-list for method output_type
+	5,  // [5:14] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_apis_servicio_proto_init() }
@@ -720,7 +1281,7 @@ func file_apis_servicio_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apis_servicio_proto_rawDesc), len(file_apis_servicio_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

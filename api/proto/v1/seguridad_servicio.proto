@@ -26,6 +26,15 @@ service SeguridadService {
     };
   }
 
+  // Registro público (sin autenticación): las instituciones crean su cuenta de
+  // servicio auto-aprovisionada (rol SERVICE_ACCOUNT, cuenta técnica activa).
+  rpc RegistrarCuentaServicio (RegistrarCuentaServicioRequest) returns (RegistrarCuentaServicioResponse) {
+    option (google.api.http) = {
+      post: "/v1/seguridad/registro"
+      body: "*"
+    };
+  }
+
   // Expone el endpoint como POST. 'body: "*"' indica que todo el JSON va en el cuerpo de la petición.
   rpc Login (LoginRequest) returns (LoginResponse) {
     option (google.api.http) = {
@@ -151,6 +160,22 @@ message CreateSetupRequest {
   string email = 3;
   string nombre = 4;
   string apellido = 5;
+}
+
+// Registro de cuenta de servicio para instituciones consumidoras de APIs.
+message RegistrarCuentaServicioRequest {
+  string nombre = 1;
+  string apellido = 2;
+  string email = 3;
+  string password = 4;
+}
+
+message RegistrarCuentaServicioResponse {
+  string id = 1;
+  string username = 2;
+  string email = 3;
+  string rol = 4;
+  string mensaje = 5;
 }
 
 message LoginRequest {
@@ -281,6 +306,8 @@ message CrearUsuarioRequest {
   string password = 3;
   string rol_id = 4;
   bool es_tecnico = 5;
+  string nombre = 6;
+  string apellido = 7;
 }
 
 message CrearUsuarioResponse {

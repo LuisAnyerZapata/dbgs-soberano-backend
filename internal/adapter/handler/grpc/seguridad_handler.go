@@ -281,7 +281,7 @@ func (h *SeguridadHandler) CrearUsuario(ctx context.Context, req *pb.CrearUsuari
 		return nil, mapDomainErrorToGRPC(err)
 	}
 
-	usuario, err := h.seguridadUseCase.CrearUsuario(ctx, req.GetUsername(), req.GetEmail(), req.GetPassword(), req.GetRolId(), req.GetEsTecnico())
+	usuario, err := h.seguridadUseCase.CrearUsuario(ctx, req.GetUsername(), req.GetEmail(), req.GetPassword(), req.GetRolId(), req.GetEsTecnico(), req.GetNombre(), req.GetApellido())
 	if err != nil {
 		return nil, mapDomainErrorToGRPC(err)
 	}
@@ -375,4 +375,26 @@ func (h *SeguridadHandler) EliminarUsuario(ctx context.Context, req *pb.Eliminar
 	}
 
 	return &pb.EliminarUsuarioResponse{Mensaje: "Usuario eliminado exitosamente"}, nil
+}
+
+// RegistrarCuentaServicio recibe el auto-registro público de una institución y
+// crea una cuenta de servicio activa (rol SERVICE_ACCOUNT). El usuario queda
+// habilitado para iniciar sesión y consultar las APIs que le asignen.
+func (h *SeguridadHandler) RegistrarCuentaServicio(ctx context.Context, req *pb.RegistrarCuentaServicioRequest) (*pb.RegistrarCuentaServicioResponse, error) {
+	result, err := h.seguridadUseCase.RegistrarCuentaServicio(ctx, port.RegistrarCuentaServicioInput{
+		Nombre:   req.GetNombre(),
+		Apellido: req.GetApellido(),
+		Email:    req.GetEmail(),
+		Password: req.GetPassword(),
+	})
+	if err != nil {
+		return nil, mapDomainErrorToGRPC(err)
+	}
+	return &pb.RegistrarCuentaServicioResponse{
+		Id:       result.ID,
+		Username: result.Username,
+		Email:    result.Email,
+		Rol:      result.Rol,
+		Mensaje:  "Cuenta de servicio creada. Ya puede iniciar sesión.",
+	}, nil
 }

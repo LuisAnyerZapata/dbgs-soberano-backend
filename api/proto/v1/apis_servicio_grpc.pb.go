@@ -19,11 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ApisService_CrearApi_FullMethodName         = "/dbgs.v1.ApisService/CrearApi"
-	ApisService_ListarApis_FullMethodName       = "/dbgs.v1.ApisService/ListarApis"
-	ApisService_ObtenerApi_FullMethodName       = "/dbgs.v1.ApisService/ObtenerApi"
-	ApisService_CambiarEstadoApi_FullMethodName = "/dbgs.v1.ApisService/CambiarEstadoApi"
-	ApisService_EliminarApi_FullMethodName      = "/dbgs.v1.ApisService/EliminarApi"
+	ApisService_CrearApi_FullMethodName              = "/dbgs.v1.ApisService/CrearApi"
+	ApisService_ListarApis_FullMethodName            = "/dbgs.v1.ApisService/ListarApis"
+	ApisService_ObtenerApi_FullMethodName            = "/dbgs.v1.ApisService/ObtenerApi"
+	ApisService_CambiarEstadoApi_FullMethodName      = "/dbgs.v1.ApisService/CambiarEstadoApi"
+	ApisService_EliminarApi_FullMethodName           = "/dbgs.v1.ApisService/EliminarApi"
+	ApisService_AsignarApi_FullMethodName            = "/dbgs.v1.ApisService/AsignarApi"
+	ApisService_ListarAsignacionesApi_FullMethodName = "/dbgs.v1.ApisService/ListarAsignacionesApi"
+	ApisService_QuitarAsignacionApi_FullMethodName   = "/dbgs.v1.ApisService/QuitarAsignacionApi"
+	ApisService_ListarMisApis_FullMethodName         = "/dbgs.v1.ApisService/ListarMisApis"
 )
 
 // ApisServiceClient is the client API for ApisService service.
@@ -38,6 +42,14 @@ type ApisServiceClient interface {
 	ObtenerApi(ctx context.Context, in *ObtenerApiRequest, opts ...grpc.CallOption) (*ApiResponse, error)
 	CambiarEstadoApi(ctx context.Context, in *CambiarEstadoApiRequest, opts ...grpc.CallOption) (*ApiResponse, error)
 	EliminarApi(ctx context.Context, in *EliminarApiRequest, opts ...grpc.CallOption) (*EliminarApiResponse, error)
+	// Asignar una API a una cuenta (acceso directo por usuario).
+	AsignarApi(ctx context.Context, in *AsignarApiRequest, opts ...grpc.CallOption) (*AsignacionApiResponse, error)
+	// Listar las cuentas a las que se les ha asignado una API.
+	ListarAsignacionesApi(ctx context.Context, in *ListarAsignacionesApiRequest, opts ...grpc.CallOption) (*ListarAsignacionesApiResponse, error)
+	// Quitar el acceso a una API de una cuenta.
+	QuitarAsignacionApi(ctx context.Context, in *QuitarAsignacionApiRequest, opts ...grpc.CallOption) (*QuitarAsignacionApiResponse, error)
+	// API consumidora: devuelve las APIs asignadas a la cuenta autenticada.
+	ListarMisApis(ctx context.Context, in *ListarMisApisRequest, opts ...grpc.CallOption) (*ListarMisApisResponse, error)
 }
 
 type apisServiceClient struct {
@@ -98,6 +110,46 @@ func (c *apisServiceClient) EliminarApi(ctx context.Context, in *EliminarApiRequ
 	return out, nil
 }
 
+func (c *apisServiceClient) AsignarApi(ctx context.Context, in *AsignarApiRequest, opts ...grpc.CallOption) (*AsignacionApiResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AsignacionApiResponse)
+	err := c.cc.Invoke(ctx, ApisService_AsignarApi_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *apisServiceClient) ListarAsignacionesApi(ctx context.Context, in *ListarAsignacionesApiRequest, opts ...grpc.CallOption) (*ListarAsignacionesApiResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListarAsignacionesApiResponse)
+	err := c.cc.Invoke(ctx, ApisService_ListarAsignacionesApi_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *apisServiceClient) QuitarAsignacionApi(ctx context.Context, in *QuitarAsignacionApiRequest, opts ...grpc.CallOption) (*QuitarAsignacionApiResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(QuitarAsignacionApiResponse)
+	err := c.cc.Invoke(ctx, ApisService_QuitarAsignacionApi_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *apisServiceClient) ListarMisApis(ctx context.Context, in *ListarMisApisRequest, opts ...grpc.CallOption) (*ListarMisApisResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListarMisApisResponse)
+	err := c.cc.Invoke(ctx, ApisService_ListarMisApis_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ApisServiceServer is the server API for ApisService service.
 // All implementations must embed UnimplementedApisServiceServer
 // for forward compatibility.
@@ -110,6 +162,14 @@ type ApisServiceServer interface {
 	ObtenerApi(context.Context, *ObtenerApiRequest) (*ApiResponse, error)
 	CambiarEstadoApi(context.Context, *CambiarEstadoApiRequest) (*ApiResponse, error)
 	EliminarApi(context.Context, *EliminarApiRequest) (*EliminarApiResponse, error)
+	// Asignar una API a una cuenta (acceso directo por usuario).
+	AsignarApi(context.Context, *AsignarApiRequest) (*AsignacionApiResponse, error)
+	// Listar las cuentas a las que se les ha asignado una API.
+	ListarAsignacionesApi(context.Context, *ListarAsignacionesApiRequest) (*ListarAsignacionesApiResponse, error)
+	// Quitar el acceso a una API de una cuenta.
+	QuitarAsignacionApi(context.Context, *QuitarAsignacionApiRequest) (*QuitarAsignacionApiResponse, error)
+	// API consumidora: devuelve las APIs asignadas a la cuenta autenticada.
+	ListarMisApis(context.Context, *ListarMisApisRequest) (*ListarMisApisResponse, error)
 	mustEmbedUnimplementedApisServiceServer()
 }
 
@@ -134,6 +194,18 @@ func (UnimplementedApisServiceServer) CambiarEstadoApi(context.Context, *Cambiar
 }
 func (UnimplementedApisServiceServer) EliminarApi(context.Context, *EliminarApiRequest) (*EliminarApiResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method EliminarApi not implemented")
+}
+func (UnimplementedApisServiceServer) AsignarApi(context.Context, *AsignarApiRequest) (*AsignacionApiResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AsignarApi not implemented")
+}
+func (UnimplementedApisServiceServer) ListarAsignacionesApi(context.Context, *ListarAsignacionesApiRequest) (*ListarAsignacionesApiResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListarAsignacionesApi not implemented")
+}
+func (UnimplementedApisServiceServer) QuitarAsignacionApi(context.Context, *QuitarAsignacionApiRequest) (*QuitarAsignacionApiResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method QuitarAsignacionApi not implemented")
+}
+func (UnimplementedApisServiceServer) ListarMisApis(context.Context, *ListarMisApisRequest) (*ListarMisApisResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListarMisApis not implemented")
 }
 func (UnimplementedApisServiceServer) mustEmbedUnimplementedApisServiceServer() {}
 func (UnimplementedApisServiceServer) testEmbeddedByValue()                     {}
@@ -246,6 +318,78 @@ func _ApisService_EliminarApi_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ApisService_AsignarApi_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AsignarApiRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApisServiceServer).AsignarApi(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ApisService_AsignarApi_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApisServiceServer).AsignarApi(ctx, req.(*AsignarApiRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ApisService_ListarAsignacionesApi_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListarAsignacionesApiRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApisServiceServer).ListarAsignacionesApi(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ApisService_ListarAsignacionesApi_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApisServiceServer).ListarAsignacionesApi(ctx, req.(*ListarAsignacionesApiRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ApisService_QuitarAsignacionApi_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuitarAsignacionApiRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApisServiceServer).QuitarAsignacionApi(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ApisService_QuitarAsignacionApi_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApisServiceServer).QuitarAsignacionApi(ctx, req.(*QuitarAsignacionApiRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ApisService_ListarMisApis_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListarMisApisRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApisServiceServer).ListarMisApis(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ApisService_ListarMisApis_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApisServiceServer).ListarMisApis(ctx, req.(*ListarMisApisRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ApisService_ServiceDesc is the grpc.ServiceDesc for ApisService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -272,6 +416,22 @@ var ApisService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "EliminarApi",
 			Handler:    _ApisService_EliminarApi_Handler,
+		},
+		{
+			MethodName: "AsignarApi",
+			Handler:    _ApisService_AsignarApi_Handler,
+		},
+		{
+			MethodName: "ListarAsignacionesApi",
+			Handler:    _ApisService_ListarAsignacionesApi_Handler,
+		},
+		{
+			MethodName: "QuitarAsignacionApi",
+			Handler:    _ApisService_QuitarAsignacionApi_Handler,
+		},
+		{
+			MethodName: "ListarMisApis",
+			Handler:    _ApisService_ListarMisApis_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

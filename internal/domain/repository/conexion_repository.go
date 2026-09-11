@@ -21,8 +21,15 @@ type ConexionRepository interface {
 type ApiPublicadaRepository interface {
 	Guardar(ctx context.Context, a *entity.ApiPublicada) error
 	ObtenerPorID(ctx context.Context, id string) (*entity.ApiPublicada, error)
+	ObtenerPorSlug(ctx context.Context, slug string) (*entity.ApiPublicada, error)
 	Listar(ctx context.Context, limite, offset int) ([]entity.ApiPublicada, int64, error)
 	Actualizar(ctx context.Context, a *entity.ApiPublicada) (*entity.ApiPublicada, error)
 	Eliminar(ctx context.Context, id string) error
 	SlugEnUso(ctx context.Context, slug, excluirID string) (bool, error)
+
+	// Asignaciones: acceso directo por cuenta a APIs específicas.
+	AsignarUsuario(ctx context.Context, apiID, usuarioID, creadoPor string) error
+	QuitarAsignacion(ctx context.Context, apiID, usuarioID string) error
+	ListarAsignaciones(ctx context.Context, apiID string) ([]entity.ApiAsignacion, error)
+	ListarApisDeUsuario(ctx context.Context, usuarioID string) ([]entity.ApiPublicada, error)
 }

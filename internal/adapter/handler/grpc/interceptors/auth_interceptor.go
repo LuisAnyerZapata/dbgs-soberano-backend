@@ -39,6 +39,7 @@ func (i *AuthInterceptor) Unary() grpc.UnaryServerInterceptor {
             info.FullMethod == "/dbgs.v1.SeguridadService/ValidarToken" ||
             info.FullMethod == "/dbgs.v1.SeguridadService/GetSetupStatus" ||
             info.FullMethod == "/dbgs.v1.SeguridadService/CreateSetup" ||
+            info.FullMethod == "/dbgs.v1.SeguridadService/RegistrarCuentaServicio" ||
             info.FullMethod == "/dbgs.v1.SistemaService/GetHealth" ||
             info.FullMethod == "/dbgs.v1.SistemaService/GetVersion" {
             return handler(ctx, req)

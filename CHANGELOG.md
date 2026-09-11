@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- `apis`: nuevo modelo de asignación por cuenta: tabla `apis_asignaciones` (migración `000013`) asocia una API publicada con un usuario concreto. Nueva API REST: `POST /v1/apis/{id}/asignaciones`, `GET /v1/apis/{id}/asignaciones`, `DELETE /v1/apis/{id}/asignaciones/{usuario_id}` y `GET /v1/apis/mis-asignadas`.
+- `apis`: endpoint de consumo público `GET /api/v1/public/{slug}` autenticado con la cabecera `x-api-key`, con paginación `limit`/`offset` acotada al máximo configurado por el publicador.
+- `segmentacion`: nuevo `POST /v1/seguridad/registro` (público) de auto-aprovisionamiento de cuentas de servicio. Crea una cuenta técnica activa con rol `SERVICE_ACCOUNT` (persiste `nombre`, `apellido`, `es_tecnico=true`). `AsegurarRolServicio` reutiliza el rol existente o lo crea con UUID soberano fijo.
+- `segmentacion`: en `CrearUsuarioRequest` se incorporan `nombre` y `apellido` opcionales para cuentas creadas por el superadministrador.
 - `seguridad`: el setup (`CreateSetupRequest`) ahora captura `nombre` y `apellido` del superadministrador. Se agregan las columnas `nombre` y `apellido` a `dbgs_schema.usuarios` (migración `000012`) y se persisten durante `POST /v1/auth/setup`. `username` se mantiene derivado del correo en el frontend.
 - `seguridad`: CRUD completo de usuarios vía API REST/gRPC: `CrearUsuario`, `ListarUsuarios`, `ObtenerUsuario`, `ActualizarUsuario`, `EliminarUsuario`. Los usuarios se asocian a roles existentes.
 - `seguridad`: CRUD completo de roles vía API REST/gRPC: `CrearRol`, `ListarRoles`, `ObtenerRol`, `ActualizarRol`, `EliminarRol`, `VincularPermisoRol`, `DesvincularPermisoRol`, `ListarPermisosRol`.
@@ -41,6 +45,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `docs`: `docs/AVANCES_PROYECTO.md` con el informe de avances del proyecto y actualización de README con los dominios de conexiones y APIs públicas.
 
 ### Fixed
+- `apis`: `ListarApisDeUsuario` producía error 42702 (`created_at`/`created_by` ambiguos) al unir `apis_publicadas` con `apis_asignaciones`; ahora las columnas se califican con `ap.` explícitamente.
+- `seguridad`/`apis`: `AsegurarRolServicio` insertaba un rol `SERVICE_ACCOUNT` duplicado al existir otro con el mismo nombre (`roles_nombre_key`); ahora reutiliza el rol existente por nombre y solo crea el UUID soberano si no existe ninguno.
 - `seguridad`/RBAC: se extrae el usuario autenticado mediante una clave tipada única del dominio (`CtxKeyUsuario`) en todos los casos de uso, corrigiendo el desfase que impedía la autorización granular; se añade el helper `isUniqueViolation` (23505) para conflictos de unicidad en el repositorio.
 - `explorador` (datos dinámicos): el método `Actualizar` del repositorio solo construía un `SELECT` y nunca ejecutaba el cambio en base de datos, por lo que la edición de registros desde el Explorador de Datos (`PUT /v1/data/{tabla}/{id}`) devolvía siempre «Error interno del servidor» y no persistía. Ahora ejecuta un `UPDATE` real (incluye `updated_by` y `updated_at = now()`) y recupera el registro actualizado con un `SELECT row_to_json` (mismo patrón que `ObtenerPorID`).
 - `seguridad`: campo `description` en JSON de roles ahora acepta el nombre en inglés (`description` en vez de `descripcion`); alinear el proto con la API REST.

@@ -179,6 +179,151 @@ func (x *CreateSetupRequest) GetApellido() string {
 	return ""
 }
 
+// Registro de cuenta de servicio para instituciones consumidoras de APIs.
+type RegistrarCuentaServicioRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Nombre        string                 `protobuf:"bytes,1,opt,name=nombre,proto3" json:"nombre,omitempty"`
+	Apellido      string                 `protobuf:"bytes,2,opt,name=apellido,proto3" json:"apellido,omitempty"`
+	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	Password      string                 `protobuf:"bytes,4,opt,name=password,proto3" json:"password,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RegistrarCuentaServicioRequest) Reset() {
+	*x = RegistrarCuentaServicioRequest{}
+	mi := &file_seguridad_servicio_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RegistrarCuentaServicioRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegistrarCuentaServicioRequest) ProtoMessage() {}
+
+func (x *RegistrarCuentaServicioRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_seguridad_servicio_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegistrarCuentaServicioRequest.ProtoReflect.Descriptor instead.
+func (*RegistrarCuentaServicioRequest) Descriptor() ([]byte, []int) {
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *RegistrarCuentaServicioRequest) GetNombre() string {
+	if x != nil {
+		return x.Nombre
+	}
+	return ""
+}
+
+func (x *RegistrarCuentaServicioRequest) GetApellido() string {
+	if x != nil {
+		return x.Apellido
+	}
+	return ""
+}
+
+func (x *RegistrarCuentaServicioRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *RegistrarCuentaServicioRequest) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+type RegistrarCuentaServicioResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	Rol           string                 `protobuf:"bytes,4,opt,name=rol,proto3" json:"rol,omitempty"`
+	Mensaje       string                 `protobuf:"bytes,5,opt,name=mensaje,proto3" json:"mensaje,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RegistrarCuentaServicioResponse) Reset() {
+	*x = RegistrarCuentaServicioResponse{}
+	mi := &file_seguridad_servicio_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RegistrarCuentaServicioResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegistrarCuentaServicioResponse) ProtoMessage() {}
+
+func (x *RegistrarCuentaServicioResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_seguridad_servicio_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegistrarCuentaServicioResponse.ProtoReflect.Descriptor instead.
+func (*RegistrarCuentaServicioResponse) Descriptor() ([]byte, []int) {
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *RegistrarCuentaServicioResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *RegistrarCuentaServicioResponse) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *RegistrarCuentaServicioResponse) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *RegistrarCuentaServicioResponse) GetRol() string {
+	if x != nil {
+		return x.Rol
+	}
+	return ""
+}
+
+func (x *RegistrarCuentaServicioResponse) GetMensaje() string {
+	if x != nil {
+		return x.Mensaje
+	}
+	return ""
+}
+
 type LoginRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
@@ -189,7 +334,7 @@ type LoginRequest struct {
 
 func (x *LoginRequest) Reset() {
 	*x = LoginRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[3]
+	mi := &file_seguridad_servicio_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -201,7 +346,7 @@ func (x *LoginRequest) String() string {
 func (*LoginRequest) ProtoMessage() {}
 
 func (x *LoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[3]
+	mi := &file_seguridad_servicio_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -214,7 +359,7 @@ func (x *LoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginRequest.ProtoReflect.Descriptor instead.
 func (*LoginRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{3}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *LoginRequest) GetEmail() string {
@@ -243,7 +388,7 @@ type LoginResponse struct {
 
 func (x *LoginResponse) Reset() {
 	*x = LoginResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[4]
+	mi := &file_seguridad_servicio_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -255,7 +400,7 @@ func (x *LoginResponse) String() string {
 func (*LoginResponse) ProtoMessage() {}
 
 func (x *LoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[4]
+	mi := &file_seguridad_servicio_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -268,7 +413,7 @@ func (x *LoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginResponse.ProtoReflect.Descriptor instead.
 func (*LoginResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{4}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *LoginResponse) GetAccessToken() string {
@@ -308,7 +453,7 @@ type ValidarTokenRequest struct {
 
 func (x *ValidarTokenRequest) Reset() {
 	*x = ValidarTokenRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[5]
+	mi := &file_seguridad_servicio_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -320,7 +465,7 @@ func (x *ValidarTokenRequest) String() string {
 func (*ValidarTokenRequest) ProtoMessage() {}
 
 func (x *ValidarTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[5]
+	mi := &file_seguridad_servicio_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -333,7 +478,7 @@ func (x *ValidarTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidarTokenRequest.ProtoReflect.Descriptor instead.
 func (*ValidarTokenRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{5}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ValidarTokenRequest) GetToken() string {
@@ -355,7 +500,7 @@ type ValidarTokenResponse struct {
 
 func (x *ValidarTokenResponse) Reset() {
 	*x = ValidarTokenResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[6]
+	mi := &file_seguridad_servicio_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -367,7 +512,7 @@ func (x *ValidarTokenResponse) String() string {
 func (*ValidarTokenResponse) ProtoMessage() {}
 
 func (x *ValidarTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[6]
+	mi := &file_seguridad_servicio_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -380,7 +525,7 @@ func (x *ValidarTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidarTokenResponse.ProtoReflect.Descriptor instead.
 func (*ValidarTokenResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{6}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ValidarTokenResponse) GetEsValido() bool {
@@ -422,7 +567,7 @@ type VerificarPermisoRequest struct {
 
 func (x *VerificarPermisoRequest) Reset() {
 	*x = VerificarPermisoRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[7]
+	mi := &file_seguridad_servicio_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -434,7 +579,7 @@ func (x *VerificarPermisoRequest) String() string {
 func (*VerificarPermisoRequest) ProtoMessage() {}
 
 func (x *VerificarPermisoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[7]
+	mi := &file_seguridad_servicio_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -447,7 +592,7 @@ func (x *VerificarPermisoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerificarPermisoRequest.ProtoReflect.Descriptor instead.
 func (*VerificarPermisoRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{7}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *VerificarPermisoRequest) GetUsuarioId() string {
@@ -481,7 +626,7 @@ type VerificarPermisoResponse struct {
 
 func (x *VerificarPermisoResponse) Reset() {
 	*x = VerificarPermisoResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[8]
+	mi := &file_seguridad_servicio_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -493,7 +638,7 @@ func (x *VerificarPermisoResponse) String() string {
 func (*VerificarPermisoResponse) ProtoMessage() {}
 
 func (x *VerificarPermisoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[8]
+	mi := &file_seguridad_servicio_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -506,7 +651,7 @@ func (x *VerificarPermisoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerificarPermisoResponse.ProtoReflect.Descriptor instead.
 func (*VerificarPermisoResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{8}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *VerificarPermisoResponse) GetPermitido() bool {
@@ -533,7 +678,7 @@ type CrearRolRequest struct {
 
 func (x *CrearRolRequest) Reset() {
 	*x = CrearRolRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[9]
+	mi := &file_seguridad_servicio_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -545,7 +690,7 @@ func (x *CrearRolRequest) String() string {
 func (*CrearRolRequest) ProtoMessage() {}
 
 func (x *CrearRolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[9]
+	mi := &file_seguridad_servicio_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -558,7 +703,7 @@ func (x *CrearRolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrearRolRequest.ProtoReflect.Descriptor instead.
 func (*CrearRolRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{9}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *CrearRolRequest) GetNombre() string {
@@ -587,7 +732,7 @@ type CrearRolResponse struct {
 
 func (x *CrearRolResponse) Reset() {
 	*x = CrearRolResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[10]
+	mi := &file_seguridad_servicio_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -599,7 +744,7 @@ func (x *CrearRolResponse) String() string {
 func (*CrearRolResponse) ProtoMessage() {}
 
 func (x *CrearRolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[10]
+	mi := &file_seguridad_servicio_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -612,7 +757,7 @@ func (x *CrearRolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrearRolResponse.ProtoReflect.Descriptor instead.
 func (*CrearRolResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{10}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *CrearRolResponse) GetId() string {
@@ -651,7 +796,7 @@ type ListarRolesRequest struct {
 
 func (x *ListarRolesRequest) Reset() {
 	*x = ListarRolesRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[11]
+	mi := &file_seguridad_servicio_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -663,7 +808,7 @@ func (x *ListarRolesRequest) String() string {
 func (*ListarRolesRequest) ProtoMessage() {}
 
 func (x *ListarRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[11]
+	mi := &file_seguridad_servicio_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -676,7 +821,7 @@ func (x *ListarRolesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListarRolesRequest.ProtoReflect.Descriptor instead.
 func (*ListarRolesRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{11}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{13}
 }
 
 type RolProto struct {
@@ -690,7 +835,7 @@ type RolProto struct {
 
 func (x *RolProto) Reset() {
 	*x = RolProto{}
-	mi := &file_seguridad_servicio_proto_msgTypes[12]
+	mi := &file_seguridad_servicio_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -702,7 +847,7 @@ func (x *RolProto) String() string {
 func (*RolProto) ProtoMessage() {}
 
 func (x *RolProto) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[12]
+	mi := &file_seguridad_servicio_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -715,7 +860,7 @@ func (x *RolProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RolProto.ProtoReflect.Descriptor instead.
 func (*RolProto) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{12}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *RolProto) GetId() string {
@@ -748,7 +893,7 @@ type ListarRolesResponse struct {
 
 func (x *ListarRolesResponse) Reset() {
 	*x = ListarRolesResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[13]
+	mi := &file_seguridad_servicio_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -760,7 +905,7 @@ func (x *ListarRolesResponse) String() string {
 func (*ListarRolesResponse) ProtoMessage() {}
 
 func (x *ListarRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[13]
+	mi := &file_seguridad_servicio_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -773,7 +918,7 @@ func (x *ListarRolesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListarRolesResponse.ProtoReflect.Descriptor instead.
 func (*ListarRolesResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{13}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListarRolesResponse) GetRoles() []*RolProto {
@@ -792,7 +937,7 @@ type ObtenerRolRequest struct {
 
 func (x *ObtenerRolRequest) Reset() {
 	*x = ObtenerRolRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[14]
+	mi := &file_seguridad_servicio_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -804,7 +949,7 @@ func (x *ObtenerRolRequest) String() string {
 func (*ObtenerRolRequest) ProtoMessage() {}
 
 func (x *ObtenerRolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[14]
+	mi := &file_seguridad_servicio_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -817,7 +962,7 @@ func (x *ObtenerRolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObtenerRolRequest.ProtoReflect.Descriptor instead.
 func (*ObtenerRolRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{14}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ObtenerRolRequest) GetId() string {
@@ -838,7 +983,7 @@ type ObtenerRolResponse struct {
 
 func (x *ObtenerRolResponse) Reset() {
 	*x = ObtenerRolResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[15]
+	mi := &file_seguridad_servicio_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -850,7 +995,7 @@ func (x *ObtenerRolResponse) String() string {
 func (*ObtenerRolResponse) ProtoMessage() {}
 
 func (x *ObtenerRolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[15]
+	mi := &file_seguridad_servicio_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -863,7 +1008,7 @@ func (x *ObtenerRolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObtenerRolResponse.ProtoReflect.Descriptor instead.
 func (*ObtenerRolResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{15}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ObtenerRolResponse) GetId() string {
@@ -898,7 +1043,7 @@ type ActualizarRolRequest struct {
 
 func (x *ActualizarRolRequest) Reset() {
 	*x = ActualizarRolRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[16]
+	mi := &file_seguridad_servicio_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -910,7 +1055,7 @@ func (x *ActualizarRolRequest) String() string {
 func (*ActualizarRolRequest) ProtoMessage() {}
 
 func (x *ActualizarRolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[16]
+	mi := &file_seguridad_servicio_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -923,7 +1068,7 @@ func (x *ActualizarRolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActualizarRolRequest.ProtoReflect.Descriptor instead.
 func (*ActualizarRolRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{16}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ActualizarRolRequest) GetId() string {
@@ -959,7 +1104,7 @@ type ActualizarRolResponse struct {
 
 func (x *ActualizarRolResponse) Reset() {
 	*x = ActualizarRolResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[17]
+	mi := &file_seguridad_servicio_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -971,7 +1116,7 @@ func (x *ActualizarRolResponse) String() string {
 func (*ActualizarRolResponse) ProtoMessage() {}
 
 func (x *ActualizarRolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[17]
+	mi := &file_seguridad_servicio_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -984,7 +1129,7 @@ func (x *ActualizarRolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActualizarRolResponse.ProtoReflect.Descriptor instead.
 func (*ActualizarRolResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{17}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ActualizarRolResponse) GetId() string {
@@ -1024,7 +1169,7 @@ type EliminarRolRequest struct {
 
 func (x *EliminarRolRequest) Reset() {
 	*x = EliminarRolRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[18]
+	mi := &file_seguridad_servicio_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1036,7 +1181,7 @@ func (x *EliminarRolRequest) String() string {
 func (*EliminarRolRequest) ProtoMessage() {}
 
 func (x *EliminarRolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[18]
+	mi := &file_seguridad_servicio_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1049,7 +1194,7 @@ func (x *EliminarRolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EliminarRolRequest.ProtoReflect.Descriptor instead.
 func (*EliminarRolRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{18}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *EliminarRolRequest) GetId() string {
@@ -1068,7 +1213,7 @@ type EliminarRolResponse struct {
 
 func (x *EliminarRolResponse) Reset() {
 	*x = EliminarRolResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[19]
+	mi := &file_seguridad_servicio_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1080,7 +1225,7 @@ func (x *EliminarRolResponse) String() string {
 func (*EliminarRolResponse) ProtoMessage() {}
 
 func (x *EliminarRolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[19]
+	mi := &file_seguridad_servicio_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1093,7 +1238,7 @@ func (x *EliminarRolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EliminarRolResponse.ProtoReflect.Descriptor instead.
 func (*EliminarRolResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{19}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *EliminarRolResponse) GetMensaje() string {
@@ -1113,7 +1258,7 @@ type VincularPermisoRolRequest struct {
 
 func (x *VincularPermisoRolRequest) Reset() {
 	*x = VincularPermisoRolRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[20]
+	mi := &file_seguridad_servicio_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1125,7 +1270,7 @@ func (x *VincularPermisoRolRequest) String() string {
 func (*VincularPermisoRolRequest) ProtoMessage() {}
 
 func (x *VincularPermisoRolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[20]
+	mi := &file_seguridad_servicio_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1138,7 +1283,7 @@ func (x *VincularPermisoRolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VincularPermisoRolRequest.ProtoReflect.Descriptor instead.
 func (*VincularPermisoRolRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{20}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *VincularPermisoRolRequest) GetRolId() string {
@@ -1165,7 +1310,7 @@ type VincularPermisoRolResponse struct {
 
 func (x *VincularPermisoRolResponse) Reset() {
 	*x = VincularPermisoRolResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[21]
+	mi := &file_seguridad_servicio_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1177,7 +1322,7 @@ func (x *VincularPermisoRolResponse) String() string {
 func (*VincularPermisoRolResponse) ProtoMessage() {}
 
 func (x *VincularPermisoRolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[21]
+	mi := &file_seguridad_servicio_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1190,7 +1335,7 @@ func (x *VincularPermisoRolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VincularPermisoRolResponse.ProtoReflect.Descriptor instead.
 func (*VincularPermisoRolResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{21}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *VincularPermisoRolResponse) GetVinculados() int32 {
@@ -1217,7 +1362,7 @@ type DesvincularPermisoRolRequest struct {
 
 func (x *DesvincularPermisoRolRequest) Reset() {
 	*x = DesvincularPermisoRolRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[22]
+	mi := &file_seguridad_servicio_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1229,7 +1374,7 @@ func (x *DesvincularPermisoRolRequest) String() string {
 func (*DesvincularPermisoRolRequest) ProtoMessage() {}
 
 func (x *DesvincularPermisoRolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[22]
+	mi := &file_seguridad_servicio_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1242,7 +1387,7 @@ func (x *DesvincularPermisoRolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DesvincularPermisoRolRequest.ProtoReflect.Descriptor instead.
 func (*DesvincularPermisoRolRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{22}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *DesvincularPermisoRolRequest) GetRolId() string {
@@ -1268,7 +1413,7 @@ type DesvincularPermisoRolResponse struct {
 
 func (x *DesvincularPermisoRolResponse) Reset() {
 	*x = DesvincularPermisoRolResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[23]
+	mi := &file_seguridad_servicio_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1280,7 +1425,7 @@ func (x *DesvincularPermisoRolResponse) String() string {
 func (*DesvincularPermisoRolResponse) ProtoMessage() {}
 
 func (x *DesvincularPermisoRolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[23]
+	mi := &file_seguridad_servicio_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1293,7 +1438,7 @@ func (x *DesvincularPermisoRolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DesvincularPermisoRolResponse.ProtoReflect.Descriptor instead.
 func (*DesvincularPermisoRolResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{23}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *DesvincularPermisoRolResponse) GetMensaje() string {
@@ -1312,7 +1457,7 @@ type ListarPermisosRolRequest struct {
 
 func (x *ListarPermisosRolRequest) Reset() {
 	*x = ListarPermisosRolRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[24]
+	mi := &file_seguridad_servicio_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1324,7 +1469,7 @@ func (x *ListarPermisosRolRequest) String() string {
 func (*ListarPermisosRolRequest) ProtoMessage() {}
 
 func (x *ListarPermisosRolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[24]
+	mi := &file_seguridad_servicio_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1337,7 +1482,7 @@ func (x *ListarPermisosRolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListarPermisosRolRequest.ProtoReflect.Descriptor instead.
 func (*ListarPermisosRolRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{24}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListarPermisosRolRequest) GetRolId() string {
@@ -1356,7 +1501,7 @@ type ListarPermisosRolResponse struct {
 
 func (x *ListarPermisosRolResponse) Reset() {
 	*x = ListarPermisosRolResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[25]
+	mi := &file_seguridad_servicio_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1368,7 +1513,7 @@ func (x *ListarPermisosRolResponse) String() string {
 func (*ListarPermisosRolResponse) ProtoMessage() {}
 
 func (x *ListarPermisosRolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[25]
+	mi := &file_seguridad_servicio_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1381,7 +1526,7 @@ func (x *ListarPermisosRolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListarPermisosRolResponse.ProtoReflect.Descriptor instead.
 func (*ListarPermisosRolResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{25}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ListarPermisosRolResponse) GetPermisos() []string {
@@ -1398,13 +1543,15 @@ type CrearUsuarioRequest struct {
 	Password      string                 `protobuf:"bytes,3,opt,name=password,proto3" json:"password,omitempty"`
 	RolId         string                 `protobuf:"bytes,4,opt,name=rol_id,json=rolId,proto3" json:"rol_id,omitempty"`
 	EsTecnico     bool                   `protobuf:"varint,5,opt,name=es_tecnico,json=esTecnico,proto3" json:"es_tecnico,omitempty"`
+	Nombre        string                 `protobuf:"bytes,6,opt,name=nombre,proto3" json:"nombre,omitempty"`
+	Apellido      string                 `protobuf:"bytes,7,opt,name=apellido,proto3" json:"apellido,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CrearUsuarioRequest) Reset() {
 	*x = CrearUsuarioRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[26]
+	mi := &file_seguridad_servicio_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1416,7 +1563,7 @@ func (x *CrearUsuarioRequest) String() string {
 func (*CrearUsuarioRequest) ProtoMessage() {}
 
 func (x *CrearUsuarioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[26]
+	mi := &file_seguridad_servicio_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1429,7 +1576,7 @@ func (x *CrearUsuarioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrearUsuarioRequest.ProtoReflect.Descriptor instead.
 func (*CrearUsuarioRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{26}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *CrearUsuarioRequest) GetUsername() string {
@@ -1467,6 +1614,20 @@ func (x *CrearUsuarioRequest) GetEsTecnico() bool {
 	return false
 }
 
+func (x *CrearUsuarioRequest) GetNombre() string {
+	if x != nil {
+		return x.Nombre
+	}
+	return ""
+}
+
+func (x *CrearUsuarioRequest) GetApellido() string {
+	if x != nil {
+		return x.Apellido
+	}
+	return ""
+}
+
 type CrearUsuarioResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1482,7 +1643,7 @@ type CrearUsuarioResponse struct {
 
 func (x *CrearUsuarioResponse) Reset() {
 	*x = CrearUsuarioResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[27]
+	mi := &file_seguridad_servicio_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1494,7 +1655,7 @@ func (x *CrearUsuarioResponse) String() string {
 func (*CrearUsuarioResponse) ProtoMessage() {}
 
 func (x *CrearUsuarioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[27]
+	mi := &file_seguridad_servicio_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1507,7 +1668,7 @@ func (x *CrearUsuarioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrearUsuarioResponse.ProtoReflect.Descriptor instead.
 func (*CrearUsuarioResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{27}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *CrearUsuarioResponse) GetId() string {
@@ -1567,7 +1728,7 @@ type ListarUsuariosRequest struct {
 
 func (x *ListarUsuariosRequest) Reset() {
 	*x = ListarUsuariosRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[28]
+	mi := &file_seguridad_servicio_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1579,7 +1740,7 @@ func (x *ListarUsuariosRequest) String() string {
 func (*ListarUsuariosRequest) ProtoMessage() {}
 
 func (x *ListarUsuariosRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[28]
+	mi := &file_seguridad_servicio_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1592,7 +1753,7 @@ func (x *ListarUsuariosRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListarUsuariosRequest.ProtoReflect.Descriptor instead.
 func (*ListarUsuariosRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{28}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{30}
 }
 
 type UsuarioProto struct {
@@ -1610,7 +1771,7 @@ type UsuarioProto struct {
 
 func (x *UsuarioProto) Reset() {
 	*x = UsuarioProto{}
-	mi := &file_seguridad_servicio_proto_msgTypes[29]
+	mi := &file_seguridad_servicio_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1622,7 +1783,7 @@ func (x *UsuarioProto) String() string {
 func (*UsuarioProto) ProtoMessage() {}
 
 func (x *UsuarioProto) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[29]
+	mi := &file_seguridad_servicio_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1635,7 +1796,7 @@ func (x *UsuarioProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsuarioProto.ProtoReflect.Descriptor instead.
 func (*UsuarioProto) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{29}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *UsuarioProto) GetId() string {
@@ -1696,7 +1857,7 @@ type ListarUsuariosResponse struct {
 
 func (x *ListarUsuariosResponse) Reset() {
 	*x = ListarUsuariosResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[30]
+	mi := &file_seguridad_servicio_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1708,7 +1869,7 @@ func (x *ListarUsuariosResponse) String() string {
 func (*ListarUsuariosResponse) ProtoMessage() {}
 
 func (x *ListarUsuariosResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[30]
+	mi := &file_seguridad_servicio_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1721,7 +1882,7 @@ func (x *ListarUsuariosResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListarUsuariosResponse.ProtoReflect.Descriptor instead.
 func (*ListarUsuariosResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{30}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListarUsuariosResponse) GetUsuarios() []*UsuarioProto {
@@ -1740,7 +1901,7 @@ type ObtenerUsuarioRequest struct {
 
 func (x *ObtenerUsuarioRequest) Reset() {
 	*x = ObtenerUsuarioRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[31]
+	mi := &file_seguridad_servicio_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1752,7 +1913,7 @@ func (x *ObtenerUsuarioRequest) String() string {
 func (*ObtenerUsuarioRequest) ProtoMessage() {}
 
 func (x *ObtenerUsuarioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[31]
+	mi := &file_seguridad_servicio_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1765,7 +1926,7 @@ func (x *ObtenerUsuarioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObtenerUsuarioRequest.ProtoReflect.Descriptor instead.
 func (*ObtenerUsuarioRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{31}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ObtenerUsuarioRequest) GetId() string {
@@ -1790,7 +1951,7 @@ type ObtenerUsuarioResponse struct {
 
 func (x *ObtenerUsuarioResponse) Reset() {
 	*x = ObtenerUsuarioResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[32]
+	mi := &file_seguridad_servicio_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1802,7 +1963,7 @@ func (x *ObtenerUsuarioResponse) String() string {
 func (*ObtenerUsuarioResponse) ProtoMessage() {}
 
 func (x *ObtenerUsuarioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[32]
+	mi := &file_seguridad_servicio_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1815,7 +1976,7 @@ func (x *ObtenerUsuarioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObtenerUsuarioResponse.ProtoReflect.Descriptor instead.
 func (*ObtenerUsuarioResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{32}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ObtenerUsuarioResponse) GetId() string {
@@ -1880,7 +2041,7 @@ type ActualizarUsuarioRequest struct {
 
 func (x *ActualizarUsuarioRequest) Reset() {
 	*x = ActualizarUsuarioRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[33]
+	mi := &file_seguridad_servicio_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1892,7 +2053,7 @@ func (x *ActualizarUsuarioRequest) String() string {
 func (*ActualizarUsuarioRequest) ProtoMessage() {}
 
 func (x *ActualizarUsuarioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[33]
+	mi := &file_seguridad_servicio_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1905,7 +2066,7 @@ func (x *ActualizarUsuarioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActualizarUsuarioRequest.ProtoReflect.Descriptor instead.
 func (*ActualizarUsuarioRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{33}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ActualizarUsuarioRequest) GetId() string {
@@ -1958,7 +2119,7 @@ type ActualizarUsuarioResponse struct {
 
 func (x *ActualizarUsuarioResponse) Reset() {
 	*x = ActualizarUsuarioResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[34]
+	mi := &file_seguridad_servicio_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1970,7 +2131,7 @@ func (x *ActualizarUsuarioResponse) String() string {
 func (*ActualizarUsuarioResponse) ProtoMessage() {}
 
 func (x *ActualizarUsuarioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[34]
+	mi := &file_seguridad_servicio_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1983,7 +2144,7 @@ func (x *ActualizarUsuarioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActualizarUsuarioResponse.ProtoReflect.Descriptor instead.
 func (*ActualizarUsuarioResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{34}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ActualizarUsuarioResponse) GetId() string {
@@ -2044,7 +2205,7 @@ type EliminarUsuarioRequest struct {
 
 func (x *EliminarUsuarioRequest) Reset() {
 	*x = EliminarUsuarioRequest{}
-	mi := &file_seguridad_servicio_proto_msgTypes[35]
+	mi := &file_seguridad_servicio_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2056,7 +2217,7 @@ func (x *EliminarUsuarioRequest) String() string {
 func (*EliminarUsuarioRequest) ProtoMessage() {}
 
 func (x *EliminarUsuarioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[35]
+	mi := &file_seguridad_servicio_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2069,7 +2230,7 @@ func (x *EliminarUsuarioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EliminarUsuarioRequest.ProtoReflect.Descriptor instead.
 func (*EliminarUsuarioRequest) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{35}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *EliminarUsuarioRequest) GetId() string {
@@ -2088,7 +2249,7 @@ type EliminarUsuarioResponse struct {
 
 func (x *EliminarUsuarioResponse) Reset() {
 	*x = EliminarUsuarioResponse{}
-	mi := &file_seguridad_servicio_proto_msgTypes[36]
+	mi := &file_seguridad_servicio_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2100,7 +2261,7 @@ func (x *EliminarUsuarioResponse) String() string {
 func (*EliminarUsuarioResponse) ProtoMessage() {}
 
 func (x *EliminarUsuarioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_seguridad_servicio_proto_msgTypes[36]
+	mi := &file_seguridad_servicio_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2113,7 +2274,7 @@ func (x *EliminarUsuarioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EliminarUsuarioResponse.ProtoReflect.Descriptor instead.
 func (*EliminarUsuarioResponse) Descriptor() ([]byte, []int) {
-	return file_seguridad_servicio_proto_rawDescGZIP(), []int{36}
+	return file_seguridad_servicio_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *EliminarUsuarioResponse) GetMensaje() string {
@@ -2136,7 +2297,18 @@ const file_seguridad_servicio_proto_rawDesc = "" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x14\n" +
 	"\x05email\x18\x03 \x01(\tR\x05email\x12\x16\n" +
 	"\x06nombre\x18\x04 \x01(\tR\x06nombre\x12\x1a\n" +
-	"\bapellido\x18\x05 \x01(\tR\bapellido\"@\n" +
+	"\bapellido\x18\x05 \x01(\tR\bapellido\"\x86\x01\n" +
+	"\x1eRegistrarCuentaServicioRequest\x12\x16\n" +
+	"\x06nombre\x18\x01 \x01(\tR\x06nombre\x12\x1a\n" +
+	"\bapellido\x18\x02 \x01(\tR\bapellido\x12\x14\n" +
+	"\x05email\x18\x03 \x01(\tR\x05email\x12\x1a\n" +
+	"\bpassword\x18\x04 \x01(\tR\bpassword\"\x8f\x01\n" +
+	"\x1fRegistrarCuentaServicioResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x14\n" +
+	"\x05email\x18\x03 \x01(\tR\x05email\x12\x10\n" +
+	"\x03rol\x18\x04 \x01(\tR\x03rol\x12\x18\n" +
+	"\amensaje\x18\x05 \x01(\tR\amensaje\"@\n" +
 	"\fLoginRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\"\x95\x01\n" +
@@ -2213,14 +2385,16 @@ const file_seguridad_servicio_proto_rawDesc = "" +
 	"\x18ListarPermisosRolRequest\x12\x15\n" +
 	"\x06rol_id\x18\x01 \x01(\tR\x05rolId\"7\n" +
 	"\x19ListarPermisosRolResponse\x12\x1a\n" +
-	"\bpermisos\x18\x01 \x03(\tR\bpermisos\"\x99\x01\n" +
+	"\bpermisos\x18\x01 \x03(\tR\bpermisos\"\xcd\x01\n" +
 	"\x13CrearUsuarioRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x03 \x01(\tR\bpassword\x12\x15\n" +
 	"\x06rol_id\x18\x04 \x01(\tR\x05rolId\x12\x1d\n" +
 	"\n" +
-	"es_tecnico\x18\x05 \x01(\bR\tesTecnico\"\xc0\x01\n" +
+	"es_tecnico\x18\x05 \x01(\bR\tesTecnico\x12\x16\n" +
+	"\x06nombre\x18\x06 \x01(\tR\x06nombre\x12\x1a\n" +
+	"\bapellido\x18\a \x01(\tR\bapellido\"\xc0\x01\n" +
 	"\x14CrearUsuarioResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x14\n" +
@@ -2274,10 +2448,11 @@ const file_seguridad_servicio_proto_rawDesc = "" +
 	"\x16EliminarUsuarioRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"3\n" +
 	"\x17EliminarUsuarioResponse\x12\x18\n" +
-	"\amensaje\x18\x01 \x01(\tR\amensaje2\xea\x10\n" +
+	"\amensaje\x18\x01 \x01(\tR\amensaje2\xfc\x11\n" +
 	"\x10SeguridadService\x12p\n" +
 	"\x0eGetSetupStatus\x12\x1e.dbgs.v1.GetSetupStatusRequest\x1a\x1f.dbgs.v1.GetSetupStatusResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/auth/setup-status\x12]\n" +
-	"\vCreateSetup\x12\x1b.dbgs.v1.CreateSetupRequest\x1a\x16.dbgs.v1.LoginResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/v1/auth/setup\x12V\n" +
+	"\vCreateSetup\x12\x1b.dbgs.v1.CreateSetupRequest\x1a\x16.dbgs.v1.LoginResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/v1/auth/setup\x12\x8f\x01\n" +
+	"\x17RegistrarCuentaServicio\x12'.dbgs.v1.RegistrarCuentaServicioRequest\x1a(.dbgs.v1.RegistrarCuentaServicioResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/v1/seguridad/registro\x12V\n" +
 	"\x05Login\x12\x15.dbgs.v1.LoginRequest\x1a\x16.dbgs.v1.LoginResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/v1/seguridad/login\x12s\n" +
 	"\fValidarToken\x12\x1c.dbgs.v1.ValidarTokenRequest\x1a\x1d.dbgs.v1.ValidarTokenResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/v1/seguridad/validar-token\x12\x83\x01\n" +
 	"\x10VerificarPermiso\x12 .dbgs.v1.VerificarPermisoRequest\x1a!.dbgs.v1.VerificarPermisoResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/v1/seguridad/verificar-permiso\x12_\n" +
@@ -2308,87 +2483,91 @@ func file_seguridad_servicio_proto_rawDescGZIP() []byte {
 	return file_seguridad_servicio_proto_rawDescData
 }
 
-var file_seguridad_servicio_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_seguridad_servicio_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_seguridad_servicio_proto_goTypes = []any{
-	(*GetSetupStatusRequest)(nil),         // 0: dbgs.v1.GetSetupStatusRequest
-	(*GetSetupStatusResponse)(nil),        // 1: dbgs.v1.GetSetupStatusResponse
-	(*CreateSetupRequest)(nil),            // 2: dbgs.v1.CreateSetupRequest
-	(*LoginRequest)(nil),                  // 3: dbgs.v1.LoginRequest
-	(*LoginResponse)(nil),                 // 4: dbgs.v1.LoginResponse
-	(*ValidarTokenRequest)(nil),           // 5: dbgs.v1.ValidarTokenRequest
-	(*ValidarTokenResponse)(nil),          // 6: dbgs.v1.ValidarTokenResponse
-	(*VerificarPermisoRequest)(nil),       // 7: dbgs.v1.VerificarPermisoRequest
-	(*VerificarPermisoResponse)(nil),      // 8: dbgs.v1.VerificarPermisoResponse
-	(*CrearRolRequest)(nil),               // 9: dbgs.v1.CrearRolRequest
-	(*CrearRolResponse)(nil),              // 10: dbgs.v1.CrearRolResponse
-	(*ListarRolesRequest)(nil),            // 11: dbgs.v1.ListarRolesRequest
-	(*RolProto)(nil),                      // 12: dbgs.v1.RolProto
-	(*ListarRolesResponse)(nil),           // 13: dbgs.v1.ListarRolesResponse
-	(*ObtenerRolRequest)(nil),             // 14: dbgs.v1.ObtenerRolRequest
-	(*ObtenerRolResponse)(nil),            // 15: dbgs.v1.ObtenerRolResponse
-	(*ActualizarRolRequest)(nil),          // 16: dbgs.v1.ActualizarRolRequest
-	(*ActualizarRolResponse)(nil),         // 17: dbgs.v1.ActualizarRolResponse
-	(*EliminarRolRequest)(nil),            // 18: dbgs.v1.EliminarRolRequest
-	(*EliminarRolResponse)(nil),           // 19: dbgs.v1.EliminarRolResponse
-	(*VincularPermisoRolRequest)(nil),     // 20: dbgs.v1.VincularPermisoRolRequest
-	(*VincularPermisoRolResponse)(nil),    // 21: dbgs.v1.VincularPermisoRolResponse
-	(*DesvincularPermisoRolRequest)(nil),  // 22: dbgs.v1.DesvincularPermisoRolRequest
-	(*DesvincularPermisoRolResponse)(nil), // 23: dbgs.v1.DesvincularPermisoRolResponse
-	(*ListarPermisosRolRequest)(nil),      // 24: dbgs.v1.ListarPermisosRolRequest
-	(*ListarPermisosRolResponse)(nil),     // 25: dbgs.v1.ListarPermisosRolResponse
-	(*CrearUsuarioRequest)(nil),           // 26: dbgs.v1.CrearUsuarioRequest
-	(*CrearUsuarioResponse)(nil),          // 27: dbgs.v1.CrearUsuarioResponse
-	(*ListarUsuariosRequest)(nil),         // 28: dbgs.v1.ListarUsuariosRequest
-	(*UsuarioProto)(nil),                  // 29: dbgs.v1.UsuarioProto
-	(*ListarUsuariosResponse)(nil),        // 30: dbgs.v1.ListarUsuariosResponse
-	(*ObtenerUsuarioRequest)(nil),         // 31: dbgs.v1.ObtenerUsuarioRequest
-	(*ObtenerUsuarioResponse)(nil),        // 32: dbgs.v1.ObtenerUsuarioResponse
-	(*ActualizarUsuarioRequest)(nil),      // 33: dbgs.v1.ActualizarUsuarioRequest
-	(*ActualizarUsuarioResponse)(nil),     // 34: dbgs.v1.ActualizarUsuarioResponse
-	(*EliminarUsuarioRequest)(nil),        // 35: dbgs.v1.EliminarUsuarioRequest
-	(*EliminarUsuarioResponse)(nil),       // 36: dbgs.v1.EliminarUsuarioResponse
+	(*GetSetupStatusRequest)(nil),           // 0: dbgs.v1.GetSetupStatusRequest
+	(*GetSetupStatusResponse)(nil),          // 1: dbgs.v1.GetSetupStatusResponse
+	(*CreateSetupRequest)(nil),              // 2: dbgs.v1.CreateSetupRequest
+	(*RegistrarCuentaServicioRequest)(nil),  // 3: dbgs.v1.RegistrarCuentaServicioRequest
+	(*RegistrarCuentaServicioResponse)(nil), // 4: dbgs.v1.RegistrarCuentaServicioResponse
+	(*LoginRequest)(nil),                    // 5: dbgs.v1.LoginRequest
+	(*LoginResponse)(nil),                   // 6: dbgs.v1.LoginResponse
+	(*ValidarTokenRequest)(nil),             // 7: dbgs.v1.ValidarTokenRequest
+	(*ValidarTokenResponse)(nil),            // 8: dbgs.v1.ValidarTokenResponse
+	(*VerificarPermisoRequest)(nil),         // 9: dbgs.v1.VerificarPermisoRequest
+	(*VerificarPermisoResponse)(nil),        // 10: dbgs.v1.VerificarPermisoResponse
+	(*CrearRolRequest)(nil),                 // 11: dbgs.v1.CrearRolRequest
+	(*CrearRolResponse)(nil),                // 12: dbgs.v1.CrearRolResponse
+	(*ListarRolesRequest)(nil),              // 13: dbgs.v1.ListarRolesRequest
+	(*RolProto)(nil),                        // 14: dbgs.v1.RolProto
+	(*ListarRolesResponse)(nil),             // 15: dbgs.v1.ListarRolesResponse
+	(*ObtenerRolRequest)(nil),               // 16: dbgs.v1.ObtenerRolRequest
+	(*ObtenerRolResponse)(nil),              // 17: dbgs.v1.ObtenerRolResponse
+	(*ActualizarRolRequest)(nil),            // 18: dbgs.v1.ActualizarRolRequest
+	(*ActualizarRolResponse)(nil),           // 19: dbgs.v1.ActualizarRolResponse
+	(*EliminarRolRequest)(nil),              // 20: dbgs.v1.EliminarRolRequest
+	(*EliminarRolResponse)(nil),             // 21: dbgs.v1.EliminarRolResponse
+	(*VincularPermisoRolRequest)(nil),       // 22: dbgs.v1.VincularPermisoRolRequest
+	(*VincularPermisoRolResponse)(nil),      // 23: dbgs.v1.VincularPermisoRolResponse
+	(*DesvincularPermisoRolRequest)(nil),    // 24: dbgs.v1.DesvincularPermisoRolRequest
+	(*DesvincularPermisoRolResponse)(nil),   // 25: dbgs.v1.DesvincularPermisoRolResponse
+	(*ListarPermisosRolRequest)(nil),        // 26: dbgs.v1.ListarPermisosRolRequest
+	(*ListarPermisosRolResponse)(nil),       // 27: dbgs.v1.ListarPermisosRolResponse
+	(*CrearUsuarioRequest)(nil),             // 28: dbgs.v1.CrearUsuarioRequest
+	(*CrearUsuarioResponse)(nil),            // 29: dbgs.v1.CrearUsuarioResponse
+	(*ListarUsuariosRequest)(nil),           // 30: dbgs.v1.ListarUsuariosRequest
+	(*UsuarioProto)(nil),                    // 31: dbgs.v1.UsuarioProto
+	(*ListarUsuariosResponse)(nil),          // 32: dbgs.v1.ListarUsuariosResponse
+	(*ObtenerUsuarioRequest)(nil),           // 33: dbgs.v1.ObtenerUsuarioRequest
+	(*ObtenerUsuarioResponse)(nil),          // 34: dbgs.v1.ObtenerUsuarioResponse
+	(*ActualizarUsuarioRequest)(nil),        // 35: dbgs.v1.ActualizarUsuarioRequest
+	(*ActualizarUsuarioResponse)(nil),       // 36: dbgs.v1.ActualizarUsuarioResponse
+	(*EliminarUsuarioRequest)(nil),          // 37: dbgs.v1.EliminarUsuarioRequest
+	(*EliminarUsuarioResponse)(nil),         // 38: dbgs.v1.EliminarUsuarioResponse
 }
 var file_seguridad_servicio_proto_depIdxs = []int32{
-	12, // 0: dbgs.v1.ListarRolesResponse.roles:type_name -> dbgs.v1.RolProto
-	29, // 1: dbgs.v1.ListarUsuariosResponse.usuarios:type_name -> dbgs.v1.UsuarioProto
+	14, // 0: dbgs.v1.ListarRolesResponse.roles:type_name -> dbgs.v1.RolProto
+	31, // 1: dbgs.v1.ListarUsuariosResponse.usuarios:type_name -> dbgs.v1.UsuarioProto
 	0,  // 2: dbgs.v1.SeguridadService.GetSetupStatus:input_type -> dbgs.v1.GetSetupStatusRequest
 	2,  // 3: dbgs.v1.SeguridadService.CreateSetup:input_type -> dbgs.v1.CreateSetupRequest
-	3,  // 4: dbgs.v1.SeguridadService.Login:input_type -> dbgs.v1.LoginRequest
-	5,  // 5: dbgs.v1.SeguridadService.ValidarToken:input_type -> dbgs.v1.ValidarTokenRequest
-	7,  // 6: dbgs.v1.SeguridadService.VerificarPermiso:input_type -> dbgs.v1.VerificarPermisoRequest
-	9,  // 7: dbgs.v1.SeguridadService.CrearRol:input_type -> dbgs.v1.CrearRolRequest
-	11, // 8: dbgs.v1.SeguridadService.ListarRoles:input_type -> dbgs.v1.ListarRolesRequest
-	14, // 9: dbgs.v1.SeguridadService.ObtenerRol:input_type -> dbgs.v1.ObtenerRolRequest
-	16, // 10: dbgs.v1.SeguridadService.ActualizarRol:input_type -> dbgs.v1.ActualizarRolRequest
-	18, // 11: dbgs.v1.SeguridadService.EliminarRol:input_type -> dbgs.v1.EliminarRolRequest
-	20, // 12: dbgs.v1.SeguridadService.VincularPermisoRol:input_type -> dbgs.v1.VincularPermisoRolRequest
-	22, // 13: dbgs.v1.SeguridadService.DesvincularPermisoRol:input_type -> dbgs.v1.DesvincularPermisoRolRequest
-	24, // 14: dbgs.v1.SeguridadService.ListarPermisosRol:input_type -> dbgs.v1.ListarPermisosRolRequest
-	26, // 15: dbgs.v1.SeguridadService.CrearUsuario:input_type -> dbgs.v1.CrearUsuarioRequest
-	28, // 16: dbgs.v1.SeguridadService.ListarUsuarios:input_type -> dbgs.v1.ListarUsuariosRequest
-	31, // 17: dbgs.v1.SeguridadService.ObtenerUsuario:input_type -> dbgs.v1.ObtenerUsuarioRequest
-	33, // 18: dbgs.v1.SeguridadService.ActualizarUsuario:input_type -> dbgs.v1.ActualizarUsuarioRequest
-	35, // 19: dbgs.v1.SeguridadService.EliminarUsuario:input_type -> dbgs.v1.EliminarUsuarioRequest
-	1,  // 20: dbgs.v1.SeguridadService.GetSetupStatus:output_type -> dbgs.v1.GetSetupStatusResponse
-	4,  // 21: dbgs.v1.SeguridadService.CreateSetup:output_type -> dbgs.v1.LoginResponse
-	4,  // 22: dbgs.v1.SeguridadService.Login:output_type -> dbgs.v1.LoginResponse
-	6,  // 23: dbgs.v1.SeguridadService.ValidarToken:output_type -> dbgs.v1.ValidarTokenResponse
-	8,  // 24: dbgs.v1.SeguridadService.VerificarPermiso:output_type -> dbgs.v1.VerificarPermisoResponse
-	10, // 25: dbgs.v1.SeguridadService.CrearRol:output_type -> dbgs.v1.CrearRolResponse
-	13, // 26: dbgs.v1.SeguridadService.ListarRoles:output_type -> dbgs.v1.ListarRolesResponse
-	15, // 27: dbgs.v1.SeguridadService.ObtenerRol:output_type -> dbgs.v1.ObtenerRolResponse
-	17, // 28: dbgs.v1.SeguridadService.ActualizarRol:output_type -> dbgs.v1.ActualizarRolResponse
-	19, // 29: dbgs.v1.SeguridadService.EliminarRol:output_type -> dbgs.v1.EliminarRolResponse
-	21, // 30: dbgs.v1.SeguridadService.VincularPermisoRol:output_type -> dbgs.v1.VincularPermisoRolResponse
-	23, // 31: dbgs.v1.SeguridadService.DesvincularPermisoRol:output_type -> dbgs.v1.DesvincularPermisoRolResponse
-	25, // 32: dbgs.v1.SeguridadService.ListarPermisosRol:output_type -> dbgs.v1.ListarPermisosRolResponse
-	27, // 33: dbgs.v1.SeguridadService.CrearUsuario:output_type -> dbgs.v1.CrearUsuarioResponse
-	30, // 34: dbgs.v1.SeguridadService.ListarUsuarios:output_type -> dbgs.v1.ListarUsuariosResponse
-	32, // 35: dbgs.v1.SeguridadService.ObtenerUsuario:output_type -> dbgs.v1.ObtenerUsuarioResponse
-	34, // 36: dbgs.v1.SeguridadService.ActualizarUsuario:output_type -> dbgs.v1.ActualizarUsuarioResponse
-	36, // 37: dbgs.v1.SeguridadService.EliminarUsuario:output_type -> dbgs.v1.EliminarUsuarioResponse
-	20, // [20:38] is the sub-list for method output_type
-	2,  // [2:20] is the sub-list for method input_type
+	3,  // 4: dbgs.v1.SeguridadService.RegistrarCuentaServicio:input_type -> dbgs.v1.RegistrarCuentaServicioRequest
+	5,  // 5: dbgs.v1.SeguridadService.Login:input_type -> dbgs.v1.LoginRequest
+	7,  // 6: dbgs.v1.SeguridadService.ValidarToken:input_type -> dbgs.v1.ValidarTokenRequest
+	9,  // 7: dbgs.v1.SeguridadService.VerificarPermiso:input_type -> dbgs.v1.VerificarPermisoRequest
+	11, // 8: dbgs.v1.SeguridadService.CrearRol:input_type -> dbgs.v1.CrearRolRequest
+	13, // 9: dbgs.v1.SeguridadService.ListarRoles:input_type -> dbgs.v1.ListarRolesRequest
+	16, // 10: dbgs.v1.SeguridadService.ObtenerRol:input_type -> dbgs.v1.ObtenerRolRequest
+	18, // 11: dbgs.v1.SeguridadService.ActualizarRol:input_type -> dbgs.v1.ActualizarRolRequest
+	20, // 12: dbgs.v1.SeguridadService.EliminarRol:input_type -> dbgs.v1.EliminarRolRequest
+	22, // 13: dbgs.v1.SeguridadService.VincularPermisoRol:input_type -> dbgs.v1.VincularPermisoRolRequest
+	24, // 14: dbgs.v1.SeguridadService.DesvincularPermisoRol:input_type -> dbgs.v1.DesvincularPermisoRolRequest
+	26, // 15: dbgs.v1.SeguridadService.ListarPermisosRol:input_type -> dbgs.v1.ListarPermisosRolRequest
+	28, // 16: dbgs.v1.SeguridadService.CrearUsuario:input_type -> dbgs.v1.CrearUsuarioRequest
+	30, // 17: dbgs.v1.SeguridadService.ListarUsuarios:input_type -> dbgs.v1.ListarUsuariosRequest
+	33, // 18: dbgs.v1.SeguridadService.ObtenerUsuario:input_type -> dbgs.v1.ObtenerUsuarioRequest
+	35, // 19: dbgs.v1.SeguridadService.ActualizarUsuario:input_type -> dbgs.v1.ActualizarUsuarioRequest
+	37, // 20: dbgs.v1.SeguridadService.EliminarUsuario:input_type -> dbgs.v1.EliminarUsuarioRequest
+	1,  // 21: dbgs.v1.SeguridadService.GetSetupStatus:output_type -> dbgs.v1.GetSetupStatusResponse
+	6,  // 22: dbgs.v1.SeguridadService.CreateSetup:output_type -> dbgs.v1.LoginResponse
+	4,  // 23: dbgs.v1.SeguridadService.RegistrarCuentaServicio:output_type -> dbgs.v1.RegistrarCuentaServicioResponse
+	6,  // 24: dbgs.v1.SeguridadService.Login:output_type -> dbgs.v1.LoginResponse
+	8,  // 25: dbgs.v1.SeguridadService.ValidarToken:output_type -> dbgs.v1.ValidarTokenResponse
+	10, // 26: dbgs.v1.SeguridadService.VerificarPermiso:output_type -> dbgs.v1.VerificarPermisoResponse
+	12, // 27: dbgs.v1.SeguridadService.CrearRol:output_type -> dbgs.v1.CrearRolResponse
+	15, // 28: dbgs.v1.SeguridadService.ListarRoles:output_type -> dbgs.v1.ListarRolesResponse
+	17, // 29: dbgs.v1.SeguridadService.ObtenerRol:output_type -> dbgs.v1.ObtenerRolResponse
+	19, // 30: dbgs.v1.SeguridadService.ActualizarRol:output_type -> dbgs.v1.ActualizarRolResponse
+	21, // 31: dbgs.v1.SeguridadService.EliminarRol:output_type -> dbgs.v1.EliminarRolResponse
+	23, // 32: dbgs.v1.SeguridadService.VincularPermisoRol:output_type -> dbgs.v1.VincularPermisoRolResponse
+	25, // 33: dbgs.v1.SeguridadService.DesvincularPermisoRol:output_type -> dbgs.v1.DesvincularPermisoRolResponse
+	27, // 34: dbgs.v1.SeguridadService.ListarPermisosRol:output_type -> dbgs.v1.ListarPermisosRolResponse
+	29, // 35: dbgs.v1.SeguridadService.CrearUsuario:output_type -> dbgs.v1.CrearUsuarioResponse
+	32, // 36: dbgs.v1.SeguridadService.ListarUsuarios:output_type -> dbgs.v1.ListarUsuariosResponse
+	34, // 37: dbgs.v1.SeguridadService.ObtenerUsuario:output_type -> dbgs.v1.ObtenerUsuarioResponse
+	36, // 38: dbgs.v1.SeguridadService.ActualizarUsuario:output_type -> dbgs.v1.ActualizarUsuarioResponse
+	38, // 39: dbgs.v1.SeguridadService.EliminarUsuario:output_type -> dbgs.v1.EliminarUsuarioResponse
+	21, // [21:40] is the sub-list for method output_type
+	2,  // [2:21] is the sub-list for method input_type
 	2,  // [2:2] is the sub-list for extension type_name
 	2,  // [2:2] is the sub-list for extension extendee
 	0,  // [0:2] is the sub-list for field type_name
@@ -2405,7 +2584,7 @@ func file_seguridad_servicio_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_seguridad_servicio_proto_rawDesc), len(file_seguridad_servicio_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   37,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

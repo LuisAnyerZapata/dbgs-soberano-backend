@@ -70,4 +70,11 @@ type ApiPublicadaPort interface {
 	ObtenerApi(ctx context.Context, id string) (*entity.ApiPublicada, error)
 	CambiarEstadoApi(ctx context.Context, id string, active bool) (*entity.ApiPublicada, error)
 	EliminarApi(ctx context.Context, id string) error
+
+	// Asignaciones: acceso directo por cuenta (usuario).
+	AsignarApi(ctx context.Context, apiID, usuarioID, creadoPor string) error
+	QuitarAsignacionApi(ctx context.Context, apiID, usuarioID string) error
+	ListarAsignacionesApi(ctx context.Context, apiID string) ([]entity.ApiAsignacion, error)
+	ListarMisApis(ctx context.Context, usuarioID string) ([]entity.ApiPublicada, error)
+	ConsultarApiPublica(ctx context.Context, slug, apiKey string, limit, offset int) (*TablaExterna, error)
 }
